@@ -477,7 +477,7 @@
 <p class="level0"><span Class="bold">curl [options / URLs]</span> </p><a name="DESCRIPTION"></a><h2 class="nroffsh">Description</h2>
 <p class="level0"><span Class="bold">curl</span> is a tool for transferring data from or to a server using URLs. It supports these protocols: DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, MQTTS, POP3, POP3S, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET, TFTP, WS and WSS. </p>
 <p class="level0">curl is powered by libcurl for all transfer-related features. See <a Class="emphasis" href="../libcurl/c/libcurl.html">libcurl</a> for details. </p><a name="URL"></a><h2 class="nroffsh">Url</h2>
-<p class="level0">The URL syntax is protocol-dependent. You can find a detailed description in <a href="https://www.ietf.org/rfc/rfc3986.txt">RFC 3986</a>. </p>
+<p class="level0">The URL syntax is protocol-dependent. </p>
 <p class="level0">If you provide a URL without a leading &quot;protocol://&quot; scheme, curl guesses what protocol you want. It then defaults to HTTP but assumes others based on often-used hostname prefixes. For example, for hostnames starting with &quot;ftp.&quot; curl assumes you want FTP. </p>
 <p class="level0">You can specify any amount of URLs on the command line. They are fetched in a sequential manner in the specified order unless you use <a class="emphasis" href="#--parallel">--parallel</a>. You can specify command line options and URLs mixed and in any order on the command line. </p>
 <p class="level0">curl attempts to reuse connections when doing multiple transfers, so that getting many files from the same server does not use multiple connects and setup handshakes. This improves speed. Connection reuse can only be done for URLs specified for a single command line invocation and cannot be performed between separate curl runs. </p>
@@ -669,7 +669,7 @@ curl --capath /local/directory https://example.com
 <p class="level0"><a name="-E"></a><a name="--cert"></a><span class="nroffip">-E, --cert &lt;certificate[:password]&gt;</span> </p>
 <p class="level1">(TLS) Use the specified client certificate file when getting a file with HTTPS, FTPS or another SSL-based protocol. The certificate must be PEM format. If the optional password is not specified, it is queried for on the terminal. Note that this option assumes a certificate file that is the private key and the client certificate concatenated. See <a class="emphasis" href="#--cert">--cert</a> and <a class="emphasis" href="#--key">--key</a> to specify them independently. </p>
 <p class="level1">In the &lt;certificate&gt; portion of the argument, you must escape the character &quot;:&quot; as &quot;&bsol;:&quot; so that it is not recognized as the password delimiter. Similarly, you must escape the double quote character as &bsol;&quot; so that it is not recognized as an escape character. </p>
-<p class="level1">If curl is built against OpenSSL, and the engine pkcs11 or pkcs11 provider is available, then a PKCS&#35;11 URI (<a href="https://www.ietf.org/rfc/rfc7512.txt">RFC 7512</a>) can be used to specify a certificate located in a PKCS&#35;11 device. A string beginning with &quot;pkcs11:&quot; is interpreted as a PKCS&#35;11 URI. If a PKCS&#35;11 URI is provided, then the <a class="emphasis" href="#--engine">--engine</a> option is set as &quot;pkcs11&quot; if none was provided and the <a class="emphasis" href="#--cert-type">--cert-type</a> option is set as &quot;ENG&quot; or &quot;PROV&quot; if none was provided (depending on OpenSSL version). </p>
+<p class="level1">If curl is built against OpenSSL, and a pkcs11 provider or engine is available, then a PKCS&#35;11 URI can be used to specify a certificate located in a PKCS&#35;11 device. A string beginning with &quot;pkcs11:&quot; is interpreted as a PKCS&#35;11 URI. If a PKCS&#35;11 URI is provided, then the <a class="emphasis" href="#--engine">--engine</a> option is set as &quot;pkcs11&quot; if none was provided and the <a class="emphasis" href="#--cert-type">--cert-type</a> option is set as &quot;ENG&quot; or &quot;PROV&quot; if none was provided (depending on OpenSSL version). </p>
 <p class="level1">If curl is built against GnuTLS, a PKCS&#35;11 URI can be used to specify a certificate located in a PKCS&#35;11 device. A string beginning with &quot;pkcs11:&quot; is interpreted as a PKCS&#35;11 URI. </p>
 <p class="level1">(Schannel) Client certificates must be specified by a path expression to a certificate store. (Loading <span Class="emphasis">PFX</span> is not supported; you can import it to a store first). You can use &quot;&lt;store location&gt;&bsol;&lt;store name&gt;&bsol;&lt;thumbprint&gt;&quot; to refer to a certificate in the system certificates store, for example, <span Class="emphasis">&quot;CurrentUser&bsol;MY&bsol;934a7ac6f8a5d579285a74fa61e19f23ddfe8d7a&quot;</span>. Thumbprint is usually a SHA-1 hex string which you can see in certificate details. Following store locations are supported: <span Class="emphasis">CurrentUser</span>, <span Class="emphasis">LocalMachine</span>, <span Class="emphasis">CurrentService</span>, <span Class="emphasis">Services</span>, <span Class="emphasis">CurrentUserGroupPolicy</span>, <span Class="emphasis">LocalMachineGroupPolicy</span> and <span Class="emphasis">LocalMachineEnterprise</span>. </p>
 <p class="level1">If <a class="emphasis" href="#--cert">--cert</a> is provided several times, the last set value is used. </p>
@@ -857,7 +857,7 @@ curl --crlfile rejects.txt https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--cacert">--cacert</a> and <a class="emphasis" href="#--capath">--capath</a>. </p>
 <p class="level0"><a name="--curves"></a><span class="nroffip">--curves &lt;list&gt;</span> </p>
-<p class="level1">(TLS) Set specific curves to use during SSL session establishment according to RFC 8422, 5.1. Multiple algorithms can be provided by separating them with &quot;:&quot; (e.g. &quot;X25519:P-521&quot;). The parameter is available identically in the OpenSSL &quot;s_client&quot; and &quot;s_server&quot; utilities. </p>
+<p class="level1">(TLS) Set specific curves to use during SSL session establishment. Multiple algorithms can be provided by separating them with &quot;:&quot; (e.g. &quot;X25519:P-521&quot;). The parameter is available identically in the OpenSSL &quot;s_client&quot; and &quot;s_server&quot; utilities. </p>
 <p class="level1"><a class="emphasis" href="#--curves">--curves</a> allows a OpenSSL powered curl to make SSL-connections with exactly the (EC) curve requested by the client, avoiding nontransparent client/server negotiations. </p>
 <p class="level1">If this option is set, the default curves list built into OpenSSL are ignored. </p>
 <p class="level1">If <a class="emphasis" href="#--curves">--curves</a> is provided several times, the last set value is used. </p>
@@ -1178,7 +1178,7 @@ curl -X POST --follow https://example.com
 </pre>
 <p class="level1">Added in 8.16.0. See also <a class="emphasis" href="#--request">--request</a>, <a class="emphasis" href="#--location">--location</a>, <a class="emphasis" href="#--proto-redir">--proto-redir</a> and <a class="emphasis" href="#--max-redirs">--max-redirs</a>. </p>
 <p class="level0"><a name="-F"></a><a name="--form"></a><span class="nroffip">-F, --form &lt;name=content&gt;</span> </p>
-<p class="level1">(HTTP SMTP IMAP) For the HTTP protocol family, emulate a filled-in form in which a user has pressed the submit button. This makes curl POST data using the Content-Type multipart/form-data according to <a href="https://www.ietf.org/rfc/rfc2388.txt">RFC 2388</a>. </p>
+<p class="level1">(HTTP SMTP IMAP) For the HTTP protocol family, emulate a filled-in form in which a user has pressed the submit button. This makes curl POST data using the Content-Type multipart/form-data. </p>
 <p class="level1">For SMTP and IMAP protocols, this composes a multipart mail message to transmit. </p>
 <p class="level1">This enables uploading of binary files etc. To force the &apos;content&apos; part to be a file, prefix the filename with an @ sign. To get the content part from a file, prefix the filename with the symbol &lt;. The difference between @ and &lt; is then that @ makes a file get attached in the post as a file upload, while the &lt; makes a text field and gets the contents for that text field from a file. </p>
 <p class="level1">Read content from stdin instead of a file by using a single &quot;-&quot; as filename. This goes for both @ and &lt; constructs. When stdin is used, the contents is buffered in memory first by curl to determine its size and allow a possible resend. Defining a part&apos;s data from a named non-regular file (such as a named pipe or similar) is not subject to buffering and is instead read at transmission time; since the full size is unknown before the transfer starts, such data is sent as chunks by HTTP and rejected by IMAP. </p>
@@ -1285,7 +1285,7 @@ curl --ftp-create-dirs -T file ftp://example.com/remote/path/file
 <p class="level0"><a name="--ftp-method"></a><span class="nroffip">--ftp-method &lt;method&gt;</span> </p>
 <p class="level1">(FTP) Control what method curl should use to reach a file on an FTP(S) server. The method argument should be one of the following alternatives: </p>
 <p class="level1"><a name="multicwd"></a><span class="nroffip">multicwd</span> </p>
-<p class="level2">Do a single CWD operation for each path part in the given URL. For deep hierarchies this means many commands. This is how <a href="https://www.ietf.org/rfc/rfc1738.txt">RFC 1738</a> says it should be done. This is the default but the slowest behavior. </p>
+<p class="level2">Do a single CWD operation for each path part in the given URL. For deep hierarchies this means many commands. This is the default but the slowest behavior. </p>
 <p class="level1"><a name="nocwd"></a><span class="nroffip">nocwd</span> </p>
 <p class="level2">Do no CWD at all. curl does SIZE, RETR, STOR etc and gives the full path to the server for each of these commands. This is the fastest behavior. </p>
 <p class="level1"><a name="singlecwd"></a><span class="nroffip">singlecwd</span> </p>
@@ -1386,7 +1386,7 @@ curl -g &quot;https://example.com/{[]}}}}&quot;
 <p class="level0"><a name="--happy-eyeballs-timeout-ms"></a><span class="nroffip">--happy-eyeballs-timeout-ms &lt;ms&gt;</span> </p>
 <p class="level1">Set the timeout for Happy Eyeballs. </p>
 <p class="level1">Happy Eyeballs is an algorithm that attempts to connect to both IPv4 and IPv6 addresses for dual-stack hosts, giving IPv6 a head-start of the specified number of milliseconds. If the IPv6 address cannot be connected to within that time, then a connection attempt is made to the IPv4 address in parallel. The first connection to be established is the one that is used. </p>
-<p class="level1">The range of suggested useful values is limited. Happy Eyeballs <a href="https://www.ietf.org/rfc/rfc6555.txt">RFC 6555</a> says &quot;It is RECOMMENDED that connection attempts be paced 150-250 ms apart to balance human factors against network load.&quot; libcurl currently defaults to 200 ms. Firefox and Chrome currently default to 300 ms. </p>
+<p class="level1">The range of suggested useful values is limited. Happy Eyeballs says &quot;It is RECOMMENDED that connection attempts be paced 150-250 ms apart to balance human factors against network load.&quot; libcurl currently defaults to 200 ms. Firefox and Chrome currently default to 300 ms. </p>
 <p class="level1">If <a class="emphasis" href="#--happy-eyeballs-timeout-ms">--happy-eyeballs-timeout-ms</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --happy-eyeballs-timeout-ms 500 https://example.com
@@ -1540,7 +1540,7 @@ curl --http3-only https://example.com
 <p class="level1">For <a class="emphasis" href="#--http3-only">--http3-only</a> to work, it requires that the underlying libcurl is built to support HTTP/3. This option is mutually exclusive with <a class="emphasis" href="#--http11">--http1.1</a>, <a class="emphasis" href="#--http10">--http1.0</a>, <a class="emphasis" href="#--http2">--http2</a>, <a class="emphasis" href="#--http2-prior-knowledge">--http2-prior-knowledge</a> and <a class="emphasis" href="#--http3">--http3</a>. Added in 7.88.0. See also <a class="emphasis" href="#--http11">--http1.1</a>, <a class="emphasis" href="#--http2">--http2</a> and <a class="emphasis" href="#--http3">--http3</a>. </p>
 <p class="level0"><a name="--httpsig-algo"></a><span class="nroffip">--httpsig-algo &lt;algorithm&gt;</span> </p>
 <p class="level1">(HTTP) **WARNING**: this option is experimental. Do not use in production. </p>
-<p class="level1">Sign outgoing HTTP requests using <a href="https://www.ietf.org/rfc/rfc9421.txt">RFC 9421</a> HTTP Message Signatures. </p>
+<p class="level1">Sign outgoing HTTP requests using HTTP Message Signatures. </p>
 <p class="level1">This option specifies which signing algorithm to use. Supported values are <span Class="bold">ed25519</span> and <span Class="bold">hmac-sha256</span>. If not specified, <span Class="bold">ed25519</span> is used. Any other value causes curl to exit with an error. </p>
 <p class="level1">HTTP Message Signatures are enabled when any of <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a>, <a class="emphasis" href="#--httpsig-key">--httpsig-key</a>, <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> or <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a> is given. When enabled, <a class="emphasis" href="#--httpsig-key">--httpsig-key</a> and <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> are required. Without any of these options no signing is performed. </p>
 <p class="level1">By default, the signed components are &quot;method&quot;, &quot;authority&quot;, &quot;path&quot;, and &quot;query&quot; (when a query string is present). Use <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a> to override the set of components included in the signature. </p>
@@ -1552,7 +1552,7 @@ curl --httpsig-algo hmac-sha256 --httpsig-key secret.hex --httpsig-keyid &quot;s
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-key">--httpsig-key</a>, <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> and <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a>. </p>
 <p class="level0"><a name="--httpsig-headers"></a><span class="nroffip">--httpsig-headers &lt;components&gt;</span> </p>
 <p class="level1">(HTTP) **WARNING**: this option is experimental. Do not use in production. </p>
-<p class="level1">Space-separated list of components to include in the <a href="https://www.ietf.org/rfc/rfc9421.txt">RFC 9421</a> HTTP Message Signature. Derived components are given as bare names: &quot;method&quot;, &quot;authority&quot;, &quot;path&quot;, and &quot;query&quot;. HTTP header fields are given with a trailing colon, for example &quot;content-type:&quot; and &quot;content-digest:&quot;. </p>
+<p class="level1">Space-separated list of components to include in the HTTP Message Signature. Derived components are given as bare names: &quot;method&quot;, &quot;authority&quot;, &quot;path&quot;, and &quot;query&quot;. HTTP header fields are given with a trailing colon, for example &quot;content-type:&quot; and &quot;content-digest:&quot;. </p>
 <p class="level1">If not specified, the default set is &quot;method authority path&quot; (plus &quot;query&quot; when a query string is present in the URL). </p>
 <p class="level1"><a name="Signing"></a><span class="nroffip">Signing request headers</span> </p>
 <p class="level2">Header components are taken from &quot;-H&quot; / &quot;<a class="emphasis" href="#--header">--header</a>&quot; options only. Headers curl adds by default (such as &quot;User-Agent&quot;) are not signed unless you set them explicitly, for example: </p><pre class="level2">
@@ -1573,7 +1573,7 @@ curl --httpsig-algo ed25519 --httpsig-key key.hex --httpsig-keyid &quot;my-key&q
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a>, <a class="emphasis" href="#--httpsig-key">--httpsig-key</a> and <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a>. </p>
 <p class="level0"><a name="--httpsig-key"></a><span class="nroffip">--httpsig-key &lt;key/file&gt;</span> </p>
 <p class="level1">(HTTP) **WARNING**: this option is experimental. Do not use in production. </p>
-<p class="level1">The key to use for <a href="https://www.ietf.org/rfc/rfc9421.txt">RFC 9421</a> HTTP Message Signatures. Provide it as-is, or as &quot;@filename&quot;. If the argument starts with an &quot;@&quot;, the rest is treated as a file name for the key. </p>
+<p class="level1">The key to use for HTTP Message Signatures. Provide it as-is, or as &quot;@filename&quot;. If the argument starts with an &quot;@&quot;, the rest is treated as a file name for the key. </p>
 <p class="level1">The key is formatted as a series of hexadecimal digits in a single line. For <span Class="bold">ed25519</span>, this is the 32-byte private seed (64 hex characters). For <span Class="bold">hmac-sha256</span>, this is the shared secret. PEM files are not supported. </p>
 <p class="level1"><a name="Generating"></a><span class="nroffip">Generating Ed25519 keys</span> </p>
 <p class="level2">With OpenSSL 3: </p><pre class="level2">
@@ -1592,7 +1592,7 @@ curl --httpsig-key 123a56fb72197633bc --httpsig-keyid &quot;my-key&quot; https:/
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a> and <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a>. </p>
 <p class="level0"><a name="--httpsig-keyid"></a><span class="nroffip">--httpsig-keyid &lt;id&gt;</span> </p>
 <p class="level1">(HTTP) **WARNING**: this option is experimental. Do not use in production. </p>
-<p class="level1">The key identifier to include in the &quot;Signature-Input&quot; header when using RFC 9421 HTTP Message Signatures. This value appears as the &quot;keyid&quot; parameter and allows the server to look up the correct verification key. </p>
+<p class="level1">The key identifier to include in the &quot;Signature-Input&quot; header when using HTTP Message Signatures. This value appears as the &quot;keyid&quot; parameter and allows the server to look up the correct verification key. </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --httpsig-algo ed25519 --httpsig-key key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
@@ -1719,7 +1719,7 @@ curl --keepalive-time 20 https://example.com
 <p class="level1">See also <a class="emphasis" href="#--no-keepalive">--no-keepalive</a>, <a class="emphasis" href="#--keepalive-cnt">--keepalive-cnt</a> and <a class="emphasis" href="#--max-time">--max-time</a>. </p>
 <p class="level0"><a name="--key"></a><span class="nroffip">--key &lt;key&gt;</span> </p>
 <p class="level1">(TLS SCP SFTP) Private key filename. Allows you to provide your private key in this separate file. For SSH, if not specified, curl tries the following candidates in order: &quot;~/.ssh/id_rsa&quot;, &quot;~/.ssh/id_dsa&quot;, &quot;./id_rsa&quot;, &quot;./id_dsa&quot;. </p>
-<p class="level1">If curl is built against OpenSSL library, and the engine pkcs11 or pkcs11 provider is available, then a PKCS&#35;11 URI (<a href="https://www.ietf.org/rfc/rfc7512.txt">RFC 7512</a>) can be used to specify a private key located in a PKCS&#35;11 device. A string beginning with &quot;pkcs11:&quot; is interpreted as a PKCS&#35;11 URI. If a PKCS&#35;11 URI is provided, then the <a class="emphasis" href="#--engine">--engine</a> option is set as &quot;pkcs11&quot; if none was provided and the <a class="emphasis" href="#--key-type">--key-type</a> option is set as &quot;ENG&quot; or &quot;PROV&quot; if none was provided (depending on OpenSSL version). </p>
+<p class="level1">If curl is built against OpenSSL library, and a pkcs11 engine or provider is available, then a PKCS&#35;11 URI can be used to specify a private key located in a PKCS&#35;11 device. A string beginning with &quot;pkcs11:&quot; is interpreted as a PKCS&#35;11 URI. If a PKCS&#35;11 URI is provided, then the <a class="emphasis" href="#--engine">--engine</a> option is set as &quot;pkcs11&quot; if none was provided and the <a class="emphasis" href="#--key-type">--key-type</a> option is set as &quot;ENG&quot; or &quot;PROV&quot; if none was provided (depending on OpenSSL version). </p>
 <p class="level1">If curl is built against Schannel then this option is ignored for TLS protocols (HTTPS, etc). That backend expects the private key to be already present in the keychain or PKCS&#35;12 file containing the certificate. </p>
 <p class="level1">If <a class="emphasis" href="#--key">--key</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
@@ -1817,7 +1817,7 @@ curl --location-trusted -H &quot;Cookie: session=abc&quot; https://example.com
 <p class="level1">See also <a class="emphasis" href="#--user">--user</a> and <a class="emphasis" href="#--follow">--follow</a>. </p>
 <p class="level0"><a name="--login-options"></a><span class="nroffip">--login-options &lt;options&gt;</span> </p>
 <p class="level1">(IMAP LDAP POP3 SMTP) Specify the login options to use during server authentication. </p>
-<p class="level1">You can use login options to specify protocol specific options that may be used during authentication. At present, only IMAP, POP3, SMTP and LDAP support login options. For more information about login options please see <a href="https://www.ietf.org/rfc/rfc2384.txt">RFC 2384</a>, <a href="https://www.ietf.org/rfc/rfc5092.txt">RFC 5092</a> and the IETF draft <a href="https://datatracker.ietf.org/doc/html/draft-earhart-url-smtp-00">https://datatracker.ietf.org/doc/html/draft-earhart-url-smtp-00</a> </p>
+<p class="level1">You can use login options to specify protocol specific options that may be used during authentication. At present, only IMAP, POP3, SMTP and LDAP support login options. </p>
 <p class="level1">With the GSS-API backend, curl does not select GSSAPI by default for SASL authentication when a non-empty password is supplied with a domain-qualified username. Specify &quot;AUTH=GSSAPI&quot; to request GSSAPI explicitly. </p>
 <p class="level1">Since 8.2.0, IMAP supports the login option &quot;AUTH=+LOGIN&quot;. With this option, curl uses the plain (not SASL) &quot;LOGIN IMAP&quot; command even if the server advertises SASL authentication. Care should be taken in using this option, as it sends your password over the network in plain text. This does not work if the IMAP server disables the plain &quot;LOGIN&quot; (e.g. to prevent password snooping). </p>
 <p class="level1">If <a class="emphasis" href="#--login-options">--login-options</a> is provided several times, the last set value is used. </p>
@@ -1841,7 +1841,7 @@ curl --mail-from user@example.com -T mail smtp://example.com/
 <p class="level1">See also <a class="emphasis" href="#--mail-rcpt">--mail-rcpt</a> and <a class="emphasis" href="#--mail-auth">--mail-auth</a>. </p>
 <p class="level0"><a name="--mail-rcpt"></a><span class="nroffip">--mail-rcpt &lt;address&gt;</span> </p>
 <p class="level1">(SMTP) Specify a single email address, username or mailing list name. Repeat this option several times to send to multiple recipients. </p>
-<p class="level1">When performing an address verification (<span Class="bold">VRFY</span> command), the recipient should be specified as the username or username and domain (as per Section 3.5 of <a href="https://www.ietf.org/rfc/rfc5321.txt">RFC 5321</a>). </p>
+<p class="level1">When performing an address verification (<span Class="bold">VRFY</span> command), the recipient should be specified as the username or username and domain. </p>
 <p class="level1">When performing a mailing list expand (EXPN command), the recipient should be specified using the mailing list name, such as &quot;Friends&quot; or &quot;London-Office&quot;. </p>
 <p class="level1"><a class="emphasis" href="#--mail-rcpt">--mail-rcpt</a> can be used several times in a command line. </p>
 <p class="level1">Example: </p><pre class="level1">
@@ -2051,7 +2051,6 @@ curl --ntlm-wb -u user:password https://example.com
 <p class="level1">See also <a class="emphasis" href="#--ntlm">--ntlm</a> and <a class="emphasis" href="#--proxy-ntlm">--proxy-ntlm</a>. </p>
 <p class="level0"><a name="--oauth2-bearer"></a><span class="nroffip">--oauth2-bearer &lt;token&gt;</span> </p>
 <p class="level1">(IMAP LDAP POP3 SMTP HTTP) Specify the Bearer Token for OAUTH 2.0 server authentication. The Bearer Token is used in conjunction with the username which can be specified as part of the <a class="emphasis" href="#--url">--url</a> or <a class="emphasis" href="#--user">--user</a> options. </p>
-<p class="level1">The Bearer Token and username are formatted according to <a href="https://www.ietf.org/rfc/rfc6750.txt">RFC 6750</a>. </p>
 <p class="level1">If <a class="emphasis" href="#--oauth2-bearer">--oauth2-bearer</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --oauth2-bearer &quot;mF_9.B5f-4.1JqM&quot; https://example.com
@@ -2193,26 +2192,26 @@ curl --pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--hostpubsha256">--hostpubsha256</a>. </p>
 <p class="level0"><a name="--post301"></a><span class="nroffip">--post301</span> </p>
-<p class="level1">(HTTP) Respect <a href="https://www.ietf.org/rfc/rfc7231.txt">RFC 7231</a>/6.4.2 and do not convert POST requests into GET requests when following a 301 redirect. The non-RFC behavior is ubiquitous in web browsers, so curl does the conversion by default to maintain consistency. A server may require a POST to remain a POST after such a redirection. This option is meaningful only when using <a class="emphasis" href="#--location">--location</a>. </p>
+<p class="level1">(HTTP) Do not convert POST requests into GET requests when following a 301 redirect. This behavior is ubiquitous in web browsers, so curl does the conversion to maintain consistency. A server may require a POST to remain a POST after such a redirection. This option is meaningful only when using <a class="emphasis" href="#--location">--location</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--post301">--post301</a> multiple times has no extra effect. Disable it again with --no-post301. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --post301 --location -d &quot;data&quot; https://example.com
 </pre>
-<p class="level1">See also <a class="emphasis" href="#--post302">--post302</a>, <a class="emphasis" href="#--post303">--post303</a> and <a class="emphasis" href="#--location">--location</a>. </p>
+<p class="level1">See also <a class="emphasis" href="#--post302">--post302</a>, <a class="emphasis" href="#--post303">--post303</a>, <a class="emphasis" href="#--location">--location</a> and <a class="emphasis" href="#--follow">--follow</a>. </p>
 <p class="level0"><a name="--post302"></a><span class="nroffip">--post302</span> </p>
-<p class="level1">(HTTP) Respect <a href="https://www.ietf.org/rfc/rfc7231.txt">RFC 7231</a>/6.4.3 and do not convert POST requests into GET requests when following a 302 redirect. The non-RFC behavior is ubiquitous in web browsers, so curl does the conversion by default to maintain consistency. A server may require a POST to remain a POST after such a redirection. This option is meaningful only when using <a class="emphasis" href="#--location">--location</a>. </p>
+<p class="level1">(HTTP) Do not convert POST requests into GET requests when following a 302 redirect. This behavior is ubiquitous in web browsers, so curl does the conversion by default to maintain consistency. A server may require a POST to remain a POST after such a redirection. This option is meaningful only when using <a class="emphasis" href="#--location">--location</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--post302">--post302</a> multiple times has no extra effect. Disable it again with --no-post302. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --post302 --location -d &quot;data&quot; https://example.com
 </pre>
-<p class="level1">See also <a class="emphasis" href="#--post301">--post301</a>, <a class="emphasis" href="#--post303">--post303</a> and <a class="emphasis" href="#--location">--location</a>. </p>
+<p class="level1">See also <a class="emphasis" href="#--post301">--post301</a>, <a class="emphasis" href="#--post303">--post303</a>, <a class="emphasis" href="#--location">--location</a> and <a class="emphasis" href="#--follow">--follow</a>. </p>
 <p class="level0"><a name="--post303"></a><span class="nroffip">--post303</span> </p>
-<p class="level1">(HTTP) Violate <a href="https://www.ietf.org/rfc/rfc7231.txt">RFC 7231</a>/6.4.4 and do not convert POST requests into GET requests when following 303 redirect. A server may require a POST to remain a POST after a 303 redirection. This option is meaningful only when using <a class="emphasis" href="#--location">--location</a>. </p>
+<p class="level1">(HTTP) Do not convert POST requests into GET requests when following 303 redirect. A server may require a POST to remain a POST after a 303 redirection. This option is meaningful only when using <a class="emphasis" href="#--location">--location</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--post303">--post303</a> multiple times has no extra effect. Disable it again with --no-post303. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --post303 --location -d &quot;data&quot; https://example.com
 </pre>
-<p class="level1">See also <a class="emphasis" href="#--post302">--post302</a>, <a class="emphasis" href="#--post301">--post301</a> and <a class="emphasis" href="#--location">--location</a>. </p>
+<p class="level1">See also <a class="emphasis" href="#--post302">--post302</a>, <a class="emphasis" href="#--post301">--post301</a>, <a class="emphasis" href="#--location">--location</a> and <a class="emphasis" href="#--follow">--follow</a>. </p>
 <p class="level0"><a name="--preproxy"></a><span class="nroffip">--preproxy &lt;[protocol://]host[:port]&gt;</span> </p>
 <p class="level1">Use the specified SOCKS proxy before connecting to an HTTP or HTTPS <a class="emphasis" href="#--proxy">--proxy</a>. In such a case curl first connects to the SOCKS proxy and then connects (through SOCKS) to the HTTP or HTTPS proxy. Hence pre proxy. </p>
 <p class="level1">The pre proxy string should be specified with a &quot;protocol://&quot; prefix to specify alternative proxy protocols. Use &quot;socks4://&quot;, &quot;socks4a://&quot;, &quot;socks5://&quot; or &quot;socks5h://&quot; to request the specific SOCKS version to be used. No protocol specified makes curl default to SOCKS4. </p>
@@ -2499,7 +2498,7 @@ curl --proxy-tls13-ciphers TLS_AES_128_GCM_SHA256 -x proxy https://example.com
 <p class="level1">See also <a class="emphasis" href="#--proxy-ciphers">--proxy-ciphers</a>, <a class="emphasis" href="#--tls13-ciphers">--tls13-ciphers</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-tlsauthtype"></a><span class="nroffip">--proxy-tlsauthtype &lt;type&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set TLS authentication type with HTTPS proxy. The only supported option is &quot;SRP&quot;, for TLS-SRP (<a href="https://www.ietf.org/rfc/rfc5054.txt">RFC 5054</a>). This option works only if the underlying libcurl is built with TLS-SRP support. </p>
+<p class="level1">Set TLS authentication type with HTTPS proxy. The only supported option is &quot;SRP&quot;, for TLS-SRP. This option works only if the underlying libcurl is built with TLS-SRP support. </p>
 <p class="level1">Equivalent to <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlsauthtype">--proxy-tlsauthtype</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
@@ -2571,7 +2570,7 @@ curl --pubkey file.pub sftp://example.com/
 <p class="level1">(FTP only) To make commands be sent after curl has changed the working directory, immediately before the file transfer command(s), prefix the command with a &apos;+&apos;. </p>
 <p class="level1">You may specify any number of commands. </p>
 <p class="level1">By default curl stops at first failure. To make curl continue even if the command fails, prefix the command with an asterisk (*). Otherwise, if the server returns failure for one of the commands, the entire operation is aborted. </p>
-<p class="level1">You must send syntactically correct FTP commands as <a href="https://www.ietf.org/rfc/rfc959.txt">RFC 959</a> defines to FTP servers, or one of the commands listed below to SFTP servers. </p>
+<p class="level1">You must send syntactically correct FTP commands to FTP servers, or one of the commands listed below to SFTP servers. </p>
 <p class="level1">SFTP is a binary protocol. Unlike for FTP, curl interprets SFTP quote commands itself before sending them to the server. Filenames must be provided within double quotes to embed spaces, backslashes, quotes or double quotes. Within double quotes the following escape sequences are available for that purpose: &bsol; &bsol;&quot;, and &bsol;&apos;. </p>
 <p class="level1">Following is the list of all supported SFTP quote commands: </p>
 <p class="level1"><a name="atime"></a><span class="nroffip">atime date file</span> </p>
@@ -2858,7 +2857,7 @@ curl -i https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--verbose">--verbose</a> and <a class="emphasis" href="#--dump-header">--dump-header</a>. </p>
 <p class="level0"><a name="--sigalgs"></a><span class="nroffip">--sigalgs &lt;list&gt;</span> </p>
-<p class="level1">(TLS) Set specific signature algorithms to use during SSL session establishment according to RFC 5246, 7.4.1.4.1. </p>
+<p class="level1">(TLS) Set specific signature algorithms to use during SSL session establishment. </p>
 <p class="level1">An algorithm can use either a signature algorithm and a hash algorithm pair separated by a &quot;+&quot; (e.g. &quot;ECDSA+SHA224&quot;), or its TLS 1.3 signature scheme name (e.g. &quot;ed25519&quot;). </p>
 <p class="level1">Multiple algorithms can be provided by separating them with &quot;:&quot; (e.g. &quot;DSA+SHA256:rsa_pss_pss_sha256&quot;). The parameter is available as &quot;-sigalgs&quot; in the OpenSSL &quot;s_client&quot; and &quot;s_server&quot; utilities. </p>
 <p class="level1">&quot;<a class="emphasis" href="#--sigalgs">--sigalgs</a>&quot; allows a OpenSSL powered curl to make SSL-connections with exactly the signature algorithms requested by the client, avoiding nontransparent client/server negotiations. </p>
@@ -2933,7 +2932,7 @@ curl --socks5-gssapi --socks5 hostname:4096 https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--socks5">--socks5</a>. </p>
 <p class="level0"><a name="--socks5-gssapi-nec"></a><span class="nroffip">--socks5-gssapi-nec</span> </p>
-<p class="level1">(GSS/kerberos) As part of the GSS-API negotiation a protection mode is negotiated. <a href="https://www.ietf.org/rfc/rfc1961.txt">RFC 1961</a> says in section 4.3/4.4 it should be protected, but the NEC reference implementation does not. The option <a class="emphasis" href="#--socks5-gssapi-nec">--socks5-gssapi-nec</a> allows the unprotected exchange of the protection mode negotiation. </p>
+<p class="level1">(GSS/kerberos) During GSS-API negotiation, a protection mode is negotiated. It should be protected, but the NEC reference implementation does not. The option <a class="emphasis" href="#--socks5-gssapi-nec">--socks5-gssapi-nec</a> allows the unprotected exchange of the protection mode negotiation. </p>
 <p class="level1">Providing <a class="emphasis" href="#--socks5-gssapi-nec">--socks5-gssapi-nec</a> multiple times has no extra effect. Disable it again with --no-socks5-gssapi-nec. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --socks5-gssapi-nec --socks5 hostname:4096 https://example.com
@@ -3039,14 +3038,14 @@ curl --ssl-sessions sessions.txt https://example.com
 </pre>
 <p class="level1">Added in 8.12.0. See also <a class="emphasis" href="#--tls-earlydata">--tls-earlydata</a>. </p>
 <p class="level0"><a name="-2"></a><a name="--sslv2"></a><span class="nroffip">-2, --sslv2</span> </p>
-<p class="level1">(SSL) This option previously asked curl to use SSLv2, but is now ignored (added in 7.77.0). SSLv2 is widely considered insecure (see <a href="https://www.ietf.org/rfc/rfc6176.txt">RFC 6176</a>). </p>
+<p class="level1">(SSL) This option previously asked curl to use SSLv2, but is now ignored (added in 7.77.0). SSLv2 is widely considered insecure. </p>
 <p class="level1">Providing <a class="emphasis" href="#--sslv2">--sslv2</a> multiple times has no extra effect. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --sslv2 https://example.com
 </pre>
 <p class="level1">For <a class="emphasis" href="#--sslv2">--sslv2</a> to work, it requires that the underlying libcurl is built to support TLS. This option is mutually exclusive with <a class="emphasis" href="#--sslv3">--sslv3</a>, <a class="emphasis" href="#--tlsv1">--tlsv1</a>, <a class="emphasis" href="#--tlsv11">--tlsv1.1</a> and <a class="emphasis" href="#--tlsv12">--tlsv1.2</a>. See also <a class="emphasis" href="#--http11">--http1.1</a> and <a class="emphasis" href="#--http2">--http2</a>. </p>
 <p class="level0"><a name="-3"></a><a name="--sslv3"></a><span class="nroffip">-3, --sslv3</span> </p>
-<p class="level1">(SSL) This option previously asked curl to use SSLv3, but is now ignored (added in 7.77.0). SSLv3 is widely considered insecure (see <a href="https://www.ietf.org/rfc/rfc7568.txt">RFC 7568</a>). </p>
+<p class="level1">(SSL) This option previously asked curl to use SSLv3, but is now ignored (added in 7.77.0). SSLv3 is widely considered insecure. </p>
 <p class="level1">Providing <a class="emphasis" href="#--sslv3">--sslv3</a> multiple times has no extra effect. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --sslv3 https://example.com
@@ -3077,7 +3076,7 @@ curl --suppress-connect-headers --show-headers -x proxy https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--dump-header">--dump-header</a>, <a class="emphasis" href="#--show-headers">--show-headers</a> and <a class="emphasis" href="#--proxytunnel">--proxytunnel</a>. </p>
 <p class="level0"><a name="--tcp-fastopen"></a><span class="nroffip">--tcp-fastopen</span> </p>
-<p class="level1">Enable use of TCP Fast Open (<a href="https://www.ietf.org/rfc/rfc7413.txt">RFC 7413</a>). TCP Fast Open is a TCP extension that allows data to be sent earlier over the connection (before the final handshake ACK) if the client and server have been connected previously. </p>
+<p class="level1">Enable use of TCP Fast Open. It is a TCP extension that allows data to be sent earlier over the connection (before the final handshake ACK) if the client and server have been connected previously. </p>
 <p class="level1">Providing <a class="emphasis" href="#--tcp-fastopen">--tcp-fastopen</a> multiple times has no extra effect. Disable it again with --no-tcp-fastopen. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --tcp-fastopen https://example.com
@@ -3122,7 +3121,7 @@ curl --tftp-no-options tftp://192.168.0.1/
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--tftp-blksize">--tftp-blksize</a>. </p>
 <p class="level0"><a name="-z"></a><a name="--time-cond"></a><span class="nroffip">-z, --time-cond &lt;time&gt;</span> </p>
-<p class="level1">(HTTP FTP) Request a file based on its last modification time. If curl cannot parse the date expression as a date, it treats it as a filename and tries to use that file&apos;s modification time (mtime). See the <a Class="emphasis" href="../libcurl/c/curl_getdate.html">curl_getdate</a> man page for date expression details. </p>
+<p class="level1">(HTTP FTP FILE) Request a file based on its last modification time. If curl cannot parse the date expression as a date, it treats it as a filename and tries to use that file&apos;s modification time (mtime). See the <a Class="emphasis" href="../libcurl/c/curl_getdate.html">curl_getdate</a> man page for date expression details. </p>
 <p class="level1">By default, curl requests a document modified after the specified time. Start the date expression with a dash (-) to request a document last modified at or before that time. </p>
 <p class="level1">If provided a non-existing file, curl outputs a warning about that fact and proceeds to do the transfer without a time condition. </p>
 <p class="level1">If <a class="emphasis" href="#--time-cond">--time-cond</a> is provided several times, the last set value is used. </p>
@@ -3177,7 +3176,7 @@ curl --tls13-ciphers TLS_AES_128_GCM_SHA256 https://example.com
 <p class="level1">See also <a class="emphasis" href="#--ciphers">--ciphers</a>, <a class="emphasis" href="#--proxy-tls13-ciphers">--proxy-tls13-ciphers</a> and <a class="emphasis" href="#--curves">--curves</a>. </p>
 <p class="level0"><a name="--tlsauthtype"></a><span class="nroffip">--tlsauthtype &lt;type&gt;</span> </p>
 <p class="level1">(TLS) Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set TLS authentication type. Currently, the only supported option is &quot;SRP&quot;, for TLS-SRP (<a href="https://www.ietf.org/rfc/rfc5054.txt">RFC 5054</a>). If <a class="emphasis" href="#--tlsuser">--tlsuser</a> and <a class="emphasis" href="#--tlspassword">--tlspassword</a> are specified but <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> is not, then this option defaults to &quot;SRP&quot;. This option works only if the underlying libcurl is built with TLS-SRP support, which requires OpenSSL or GnuTLS with TLS-SRP support. </p>
+<p class="level1">Set TLS authentication type. Currently, the only supported option is &quot;SRP&quot;, for TLS-SRP. If <a class="emphasis" href="#--tlsuser">--tlsuser</a> and <a class="emphasis" href="#--tlspassword">--tlspassword</a> are specified but <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> is not, then this option defaults to &quot;SRP&quot;. This option works only if the underlying libcurl is built with TLS-SRP support, which requires OpenSSL or GnuTLS with TLS-SRP support. </p>
 <p class="level1">If <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --tlsauthtype SRP https://example.com
@@ -3316,7 +3315,7 @@ curl --upload-file &apos;file{1,2,3}&apos; ftp://ftp.example/
 curl -T &apos;file{&lt;num&gt;1,2,3}&apos; &bsol;
 &nbsp; https://upload.example/ -o &apos;response-&#35;&lt;num&gt;&apos;
 </pre>
-<p class="level1">When uploading to an SMTP server (aka &quot;sending email&quot;): the uploaded data is assumed to be <a href="https://www.ietf.org/rfc/rfc5322.txt">RFC 5322</a> formatted. It has to feature the necessary set of headers and mail body formatted correctly by the user as curl does not transcode nor encode it further in any way. </p>
+<p class="level1">When uploading to an SMTP server (aka &quot;sending email&quot;): the uploaded data is assumed to be properly formatted. It has to feature the necessary set of headers and mail body formatted correctly by the user as curl does not transcode nor encode it further in any way. </p>
 <p class="level1"><a class="emphasis" href="#--upload-file">--upload-file</a> is associated with a single URL. Use it once per URL when you use several URLs in a command line. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl -T file https://example.com
@@ -3398,6 +3397,7 @@ curl -A &quot;Agent 007&quot; https://example.com
 curl --variable &quot;fraction[0-99]@filename&quot;
 </pre>
 <p class="level1">Given a byte range that has no data results in an empty string. Asking for a range that is larger than the content makes curl use the piece of the data that exists. </p>
+<p class="level1">When reading a bounded range from stdin, the next <a class="emphasis" href="#--variable">--variable</a> that reads from stdin starts at the byte after that range. </p>
 <p class="level1">For an environment variable, <a class="emphasis" href="#--variable">--variable</a> &quot;%name[0-9]&quot; imports its first ten bytes. </p>
 <p class="level1">To assign a variable using contents from another variable, use <span Class="emphasis">--expand-variable</span>. Like for example assigning a new variable using contents from two other: </p><pre class="level1">
 curl --expand-variable &quot;user={{firstname}} {{lastname}}&quot;
