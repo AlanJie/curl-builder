@@ -5829,7 +5829,7 @@
       },
       {
         "value": "output{filename}",
-        "desc": "From this point on, the --write-out output is written to the filename specified in braces. The filename can be prefixed with \">>\" to append to the file. Unlike other variables, the variable name \"output\" is not in braces. For example \"%output{>>stats.txt}\". Refer to --write-out remarks. (Added in 8.3.0)"
+        "desc": "From this point on, the --write-out output is written to the filename specified in braces. Each use truncates the file unless the filename is prefixed with \">>\" to append. Unlike other variables, the variable name \"output\" is not in braces. For example \"%output{>>stats.txt}\". Refer to --write-out remarks. (Added in 8.3.0)"
       },
       {
         "value": "proxy_ssl_verify_result",

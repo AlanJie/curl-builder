@@ -3599,7 +3599,7 @@ curl --vlan-priority 4 https://example.com
 <p class="level1"><a name="onerror"></a><span class="nroffip">onerror</span> </p>
 <p class="level2">The rest of the output is only shown if the transfer returned a non-zero error. (Added in 7.75.0) </p>
 <p class="level1"><a name="outputfilename"></a><span class="nroffip">output{filename}</span> </p>
-<p class="level2">From this point on, the <a class="emphasis" href="#--write-out">--write-out</a> output is written to the filename specified in braces. The filename can be prefixed with &quot;&gt;&gt;&quot; to append to the file. Unlike other variables, the variable name &quot;output&quot; is not in braces. For example &quot;%output{&gt;&gt;stats.txt}&quot;. Refer to <a class="emphasis" href="#--write-out">--write-out</a> remarks. (Added in 8.3.0) </p>
+<p class="level2">From this point on, the <a class="emphasis" href="#--write-out">--write-out</a> output is written to the filename specified in braces. Each use truncates the file unless the filename is prefixed with &quot;&gt;&gt;&quot; to append. Unlike other variables, the variable name &quot;output&quot; is not in braces. For example &quot;%output{&gt;&gt;stats.txt}&quot;. Refer to <a class="emphasis" href="#--write-out">--write-out</a> remarks. (Added in 8.3.0) </p>
 <p class="level1"><a name="proxysslverifyresult"></a><span class="nroffip">proxy_ssl_verify_result</span> </p>
 <p class="level2">The result of the HTTPS proxy&apos;s SSL peer certificate verification that was requested. 0 means the verification was successful. </p>
 <p class="level1"><a name="proxyused"></a><span class="nroffip">proxy_used</span> </p>
