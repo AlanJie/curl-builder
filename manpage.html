@@ -1051,9 +1051,10 @@ curl --dump-ca-embed
 </pre>
 <p class="level1">Added in 8.10.0. See also <a class="emphasis" href="#--ca-native">--ca-native</a>, <a class="emphasis" href="#--cacert">--cacert</a>, <a class="emphasis" href="#--capath">--capath</a>, <a class="emphasis" href="#--proxy-ca-native">--proxy-ca-native</a>, <a class="emphasis" href="#--proxy-cacert">--proxy-cacert</a> and <a class="emphasis" href="#--proxy-capath">--proxy-capath</a>. </p>
 <p class="level0"><a name="-D"></a><a name="--dump-header"></a><span class="nroffip">-D, --dump-header &lt;filename&gt;</span> </p>
-<p class="level1">(HTTP FTP FILE) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file. Specify &quot;-&quot; as filename (a single minus) to have it written to stdout. </p>
+<p class="level1">(HTTP FTP FILE IMAP POP3 SMTP) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file. Specify &quot;-&quot; as filename (a single minus) to have it written to stdout. </p>
 <p class="level1">Starting in curl 8.10.0, specify &quot;%&quot; (a single percent sign) as filename writes the output to stderr. </p>
 <p class="level1">When used in FTP, the FTP server response lines are considered being &quot;headers&quot; and thus are saved there. </p>
+<p class="level1">For IMAP, POP3 and SMTP, the server responses to protocol commands are also considered headers and are saved here. This includes listing-style responses to custom commands set with <a class="emphasis" href="#--request">--request</a>. </p>
 <p class="level1">When used on a FILE URL, curl outputs the file size and last modification time. </p>
 <p class="level1">Starting in curl 8.11.0, using the <a class="emphasis" href="#--create-dirs">--create-dirs</a> option can also create missing directory components for the path provided in <a class="emphasis" href="#--dump-header">--dump-header</a>. </p>
 <p class="level1">Having multiple transfers in one set of operations (i.e. the URLs in one <a class="emphasis" href="#--next">--next</a> clause), appends them to the same file, separated by a blank line. </p>
@@ -2732,6 +2733,7 @@ curl --remove-on-error -o output https://example.com
 <p class="level2">Specifies a custom POP3 command to use instead of <span Class="emphasis">LIST</span> or <span Class="emphasis">RETR</span>. </p>
 <p class="level1"><a name="IMAP"></a><span class="nroffip">IMAP</span> </p>
 <p class="level2">Specifies a custom IMAP command to use instead of <span Class="emphasis">LIST</span>. </p>
+<p class="level2">For listing-style responses, the server response lines are written as protocol headers. Use <a class="emphasis" href="#--dump-header">--dump-header</a> to save them. </p>
 <p class="level1"><a name="SMTP"></a><span class="nroffip">SMTP</span> </p>
 <p class="level2">Specifies a custom SMTP command to use instead of <span Class="emphasis">HELP</span> or <span Class="bold">VRFY</span>. </p>
 <p class="level0"><span class="nroffip"></span> </p>

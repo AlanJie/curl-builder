@@ -370,7 +370,7 @@
       },
       {
         "value": "IMAP",
-        "desc": "Specifies a custom IMAP command to use instead of LIST."
+        "desc": "Specifies a custom IMAP command to use instead of LIST. For listing-style responses, the server response lines are written as protocol headers. Use --dump-header to save them."
       },
       {
         "value": "SMTP",
@@ -854,8 +854,8 @@
     "type": "filepath",
     "category": "output",
     "popularity": 80,
-    "summary": "(HTTP FTP FILE) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file. Specify \"-\" as filename (a single minus) to have it written to stdout.",
-    "description": "(HTTP FTP FILE) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file. Specify \"-\" as filename (a single minus) to have it written to stdout.\n\nStarting in curl 8.10.0, specify \"%\" (a single percent sign) as filename writes the output to stderr.\n\nWhen used in FTP, the FTP server response lines are considered being \"headers\" and thus are saved there.\n\nWhen used on a FILE URL, curl outputs the file size and last modification time.\n\nStarting in curl 8.11.0, using the --create-dirs option can also create missing directory components for the path provided in --dump-header.\n\nHaving multiple transfers in one set of operations (i.e. the URLs in one --next clause), appends them to the same file, separated by a blank line.\n\nIf --dump-header is provided several times, the last set value is used.\n\nExamples:\n\nSee also --output and --show-headers.",
+    "summary": "(HTTP FTP FILE IMAP POP3 SMTP) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file. Specify \"-\" as filename (a single minus) to have it written to stdout.",
+    "description": "(HTTP FTP FILE IMAP POP3 SMTP) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file. Specify \"-\" as filename (a single minus) to have it written to stdout.\n\nStarting in curl 8.10.0, specify \"%\" (a single percent sign) as filename writes the output to stderr.\n\nWhen used in FTP, the FTP server response lines are considered being \"headers\" and thus are saved there.\n\nFor IMAP, POP3 and SMTP, the server responses to protocol commands are also considered headers and are saved here. This includes listing-style responses to custom commands set with --request.\n\nWhen used on a FILE URL, curl outputs the file size and last modification time.\n\nStarting in curl 8.11.0, using the --create-dirs option can also create missing directory components for the path provided in --dump-header.\n\nHaving multiple transfers in one set of operations (i.e. the URLs in one --next clause), appends them to the same file, separated by a blank line.\n\nIf --dump-header is provided several times, the last set value is used.\n\nExamples:\n\nSee also --output and --show-headers.",
     "choices": [],
     "examples": [
       "curl --dump-header store.txt https://example.com\ncurl --dump-header - https://example.com -o save"
