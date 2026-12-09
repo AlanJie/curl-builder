@@ -569,7 +569,7 @@ https://example.com/
 <p class="level0">If you want a progress meter for HTTP POST or PUT requests, you need to redirect the response output to a file, using shell redirect (&gt;), <a class="emphasis" href="#--output">--output</a> or similar. </p>
 <p class="level0">This does not apply to FTP upload as that operation does not spit out any response data to the terminal. </p>
 <p class="level0">If you prefer a progress bar instead of the regular meter, <a class="emphasis" href="#--progress-bar">--progress-bar</a> is your friend. You can also disable the progress meter completely with the <a class="emphasis" href="#--silent">--silent</a> option. </p><a name="VERSION"></a><h2 class="nroffsh">Version</h2>
-<p class="level0">This man page describes curl 8.24.0. If you use a later version, chances are this man page does not fully document it. If you use an earlier version, this document tries to include version information about which specific version that introduced changes. </p>
+<p class="level0">This man page describes curl 8.24.1. If you use a later version, chances are this man page does not fully document it. If you use an earlier version, this document tries to include version information about which specific version that introduced changes. </p>
 <p class="level0">You can always learn which the latest curl version is by running </p><pre class="level0">
 curl https://curl.se/info
 </pre>
@@ -3339,6 +3339,7 @@ curl --upload-flags Flagged,!Seen --upload-file local/dir/file https://example.c
 <p class="level1">To control where the contents of a retrieved URL is written instead of the default stdout, use the <a class="emphasis" href="#--output">--output</a> or the <a class="emphasis" href="#--remote-name">--remote-name</a> options. When retrieving multiple URLs in a single invoke, each provided URL needs its own dedicated destination option unless <a class="emphasis" href="#--remote-name-all">--remote-name-all</a> is used. </p>
 <p class="level1">On Windows, &quot;file://&quot; accesses can be converted to network accesses by the operating system. </p>
 <p class="level1">Starting in curl 8.13.0, curl can be told to download URLs provided in a text file, one URL per line. It is done with &quot;<a class="emphasis" href="#--url">--url</a> @filename&quot;: so instead of a URL, you specify a filename prefixed with the &quot;@&quot; symbol. It can be told to load the list of URLs from stdin by providing an argument like &quot;@-&quot;. </p>
+<p class="level1">The &quot;@&quot; prefix is only recognized in the argument to <a class="emphasis" href="#--url">--url</a>. A URL provided on the command line without this option is always used as a URL. </p>
 <p class="level1">When downloading URLs given in a file, it implies using <a class="emphasis" href="#--remote-name">--remote-name</a> for each provided URL. The URLs are full, there is no globbing applied or done on these. Features such as <a class="emphasis" href="#--skip-existing">--skip-existing</a> work fine in combination with this. </p>
 <p class="level1">Lines in the URL file that start with &quot;&#35;&quot; are treated as comments and are skipped. </p>
 <p class="level1"><a class="emphasis" href="#--url">--url</a> can be used several times in a command line. </p>
@@ -3350,6 +3351,7 @@ curl --url @file
 <p class="level0"><a name="--url-query"></a><span class="nroffip">--url-query &lt;data&gt;</span> </p>
 <p class="level1">Add a piece of data, usually a name + value pair, to the end of the URL query part. The syntax is identical to that used for <a class="emphasis" href="#--data-urlencode">--data-urlencode</a> with one extension: </p>
 <p class="level1">If the argument starts with a &apos;+&apos; (plus), the rest of the string is provided as-is unencoded. </p>
+<p class="level1">When used with <a class="emphasis" href="#--get">--get</a>, curl appends the <a class="emphasis" href="#--url-query">--url-query</a> parts after any data that <a class="emphasis" href="#--get">--get</a> adds to the query. </p>
 <p class="level1">The query part of a URL is the one following the question mark on the right end. </p>
 <p class="level1"><a class="emphasis" href="#--url-query">--url-query</a> can be used several times in a command line. </p>
 <p class="level1">Examples: </p><pre class="level1">
@@ -3383,7 +3385,7 @@ curl -u user:secret https://example.com
 <p class="level0"><a name="-A"></a><a name="--user-agent"></a><span class="nroffip">-A, --user-agent &lt;name&gt;</span> </p>
 <p class="level1">(HTTP) Specify the User-Agent string to send to the HTTP server. To encode blanks in the string, surround the string with single or double quote marks. This header can also be set with the <a class="emphasis" href="#--header">--header</a> or the <a class="emphasis" href="#--proxy-header">--proxy-header</a> options. </p>
 <p class="level1">If you give an empty argument to <a class="emphasis" href="#--user-agent">--user-agent</a> (&quot;&quot;), it removes the header completely from the request. If you prefer a blank header, you can set it to a single space (&quot; &quot;). </p>
-<p class="level1">By default, curl uses curl/VERSION, such as User-Agent: curl/8.24.0. </p>
+<p class="level1">By default, curl uses curl/VERSION, such as User-Agent: curl/8.24.1. </p>
 <p class="level1">If <a class="emphasis" href="#--user-agent">--user-agent</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl -A &quot;Agent 007&quot; https://example.com
