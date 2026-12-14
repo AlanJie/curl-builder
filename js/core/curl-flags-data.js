@@ -674,7 +674,7 @@
     "category": "protocol",
     "popularity": 85,
     "summary": "(HTTP) Use HTTP/2.",
-    "description": "(HTTP) Use HTTP/2.\n\nFor HTTPS, this means curl negotiates HTTP/2 in the TLS handshake. curl does this by default.\n\nFor HTTP, this means curl attempts to upgrade the request to HTTP/2 using the Upgrade: request header.\n\nWhen curl uses HTTP/2 over HTTPS, it does not itself insist on TLS 1.2 or higher even though that is required by the specification. A user can add this version requirement with --tlsv1.2.\n\nProviding --http2 multiple times has no extra effect.\n\nExample:\n\nFor --http2 to work, it requires that the underlying libcurl is built to support HTTP/2. This option is mutually exclusive with --http1.1, --http1.0, --http2-prior-knowledge and --http3. See also --http1.1, --http3, --no-alpn and --proxy-http2.",
+    "description": "(HTTP) Use HTTP/2.\n\nFor HTTPS, this means curl negotiates HTTP/2 in the TLS handshake. curl does this by default.\n\nFor HTTP, this means curl attempts to upgrade the request to HTTP/2 using the Upgrade: request header. curl does not attempt this upgrade when the request is sent to an HTTP proxy without tunneling through it (--proxytunnel).\n\nWhen curl uses HTTP/2 over HTTPS, it does not itself insist on TLS 1.2 or higher even though that is required by the specification. A user can add this version requirement with --tlsv1.2.\n\nProviding --http2 multiple times has no extra effect.\n\nExample:\n\nFor --http2 to work, it requires that the underlying libcurl is built to support HTTP/2. This option is mutually exclusive with --http1.1, --http1.0, --http2-prior-knowledge and --http3. See also --http1.1, --http3, --no-alpn and --proxy-http2.",
     "choices": [],
     "examples": [
       "curl --http2 https://example.com"
@@ -1414,10 +1414,10 @@
     "category": "http",
     "popularity": 15,
     "summary": "(HTTP) **WARNING**: this option is experimental. Do not use in production.",
-    "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nThe key identifier to include in the \"Signature-Input\" header when using HTTP Message Signatures. This value appears as the \"keyid\" parameter and allows the server to look up the correct verification key.\n\nIf --httpsig-keyid is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.22.0. See also --httpsig-algo and --httpsig-key.",
+    "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nThe key identifier to include in the \"Signature-Input\" header when using HTTP Message Signatures. This value appears as the \"keyid\" parameter and allows the server to look up the correct verification key.\n\nThe identifier may only contain printable ASCII characters.\n\nIf --httpsig-keyid is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.22.0. See also --httpsig-algo and --httpsig-key.",
     "choices": [],
     "examples": [
-      "curl --httpsig-algo ed25519 --httpsig-key key.hex --httpsig-keyid \"my-key\" https://example.com"
+      "curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid \"my-key\" https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [
@@ -4900,7 +4900,7 @@
     "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nSign outgoing HTTP requests using HTTP Message Signatures.\n\nThis option specifies which signing algorithm to use. Supported values are ed25519 and hmac-sha256. If not specified, ed25519 is used. Any other value causes curl to exit with an error.\n\nHTTP Message Signatures are enabled when any of --httpsig-algo, --httpsig-key, --httpsig-keyid or --httpsig-headers is given. When enabled, --httpsig-key and --httpsig-keyid are required. Without any of these options no signing is performed.\n\nBy default, the signed components are \"method\", \"authority\", \"path\", and \"query\" (when a query string is present). Use --httpsig-headers to override the set of components included in the signature.\n\nIf --httpsig-algo is provided several times, the last set value is used.\n\nExamples:\n\nAdded in 8.22.0. See also --httpsig-key, --httpsig-keyid and --httpsig-headers.",
     "choices": [],
     "examples": [
-      "curl --httpsig-key key.hex --httpsig-keyid \"my-key\" https://example.com\ncurl --httpsig-algo hmac-sha256 --httpsig-key secret.hex --httpsig-keyid \"shared\" https://example.com"
+      "curl --httpsig-key @key.hex --httpsig-keyid \"my-key\" https://example.com\ncurl --httpsig-algo hmac-sha256 --httpsig-key @secret.hex --httpsig-keyid \"shared\" https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [
@@ -4927,8 +4927,8 @@
       }
     ],
     "examples": [
-      "curl --httpsig-algo ed25519 \\\n  --httpsig-key k.hex \\\n  --httpsig-keyid mykey \\\n  -H \"User-Agent: MyApp/1.0\" \\\n  --httpsig-headers \\\n  \"method authority path user-agent:\" \\\n  $URL",
-      "curl --httpsig-algo ed25519 --httpsig-key key.hex --httpsig-keyid \"my-key\" --httpsig-headers \"method authority content-type:\" https://example.com"
+      "curl --httpsig-algo ed25519 \\\n  --httpsig-key @k.hex \\\n  --httpsig-keyid mykey \\\n  -H \"User-Agent: MyApp/1.0\" \\\n  --httpsig-headers \\\n  \"method authority path user-agent:\" \\\n  $URL",
+      "curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid \"my-key\" --httpsig-headers \"method authority content-type:\" https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [

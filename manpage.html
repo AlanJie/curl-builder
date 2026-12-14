@@ -1504,7 +1504,7 @@ curl --http1.1 https://example.com
 <p class="level0"><a name="--http2"></a><span class="nroffip">--http2</span> </p>
 <p class="level1">(HTTP) Use HTTP/2. </p>
 <p class="level1">For HTTPS, this means curl negotiates HTTP/2 in the TLS handshake. curl does this by default. </p>
-<p class="level1">For HTTP, this means curl attempts to upgrade the request to HTTP/2 using the Upgrade: request header. </p>
+<p class="level1">For HTTP, this means curl attempts to upgrade the request to HTTP/2 using the Upgrade: request header. curl does not attempt this upgrade when the request is sent to an HTTP proxy without tunneling through it (<a class="emphasis" href="#--proxytunnel">--proxytunnel</a>). </p>
 <p class="level1">When curl uses HTTP/2 over HTTPS, it does not itself insist on TLS 1.2 or higher even though that is required by the specification. A user can add this version requirement with <a class="emphasis" href="#--tlsv12">--tlsv1.2</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--http2">--http2</a> multiple times has no extra effect. </p>
 <p class="level1">Example: </p><pre class="level1">
@@ -1547,8 +1547,8 @@ curl --http3-only https://example.com
 <p class="level1">By default, the signed components are &quot;method&quot;, &quot;authority&quot;, &quot;path&quot;, and &quot;query&quot; (when a query string is present). Use <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a> to override the set of components included in the signature. </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
-curl --httpsig-key key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
-curl --httpsig-algo hmac-sha256 --httpsig-key secret.hex --httpsig-keyid &quot;shared&quot; https://example.com
+curl --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
+curl --httpsig-algo hmac-sha256 --httpsig-key @secret.hex --httpsig-keyid &quot;shared&quot; https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-key">--httpsig-key</a>, <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> and <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a>. </p>
 <p class="level0"><a name="--httpsig-headers"></a><span class="nroffip">--httpsig-headers &lt;components&gt;</span> </p>
@@ -1558,7 +1558,7 @@ curl --httpsig-algo hmac-sha256 --httpsig-key secret.hex --httpsig-keyid &quot;s
 <p class="level1"><a name="Signing"></a><span class="nroffip">Signing request headers</span> </p>
 <p class="level2">Header components are taken from &quot;-H&quot; / &quot;<a class="emphasis" href="#--header">--header</a>&quot; options only. Headers curl adds by default (such as &quot;User-Agent&quot;) are not signed unless you set them explicitly, for example: </p><pre class="level2">
 curl --httpsig-algo ed25519 &bsol;
-&nbsp; --httpsig-key k.hex &bsol;
+&nbsp; --httpsig-key @k.hex &bsol;
 &nbsp; --httpsig-keyid mykey &bsol;
 &nbsp; -H &quot;User-Agent: MyApp/1.0&quot; &bsol;
 &nbsp; --httpsig-headers &bsol;
@@ -1569,7 +1569,7 @@ curl --httpsig-algo ed25519 &bsol;
 <p class="level0"><span class="nroffip"></span> </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --httpsig-algo ed25519 --httpsig-key key.hex --httpsig-keyid &quot;my-key&quot; --httpsig-headers &quot;method authority content-type:&quot; https://example.com
+curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; --httpsig-headers &quot;method authority content-type:&quot; https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a>, <a class="emphasis" href="#--httpsig-key">--httpsig-key</a> and <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a>. </p>
 <p class="level0"><a name="--httpsig-key"></a><span class="nroffip">--httpsig-key &lt;key/file&gt;</span> </p>
@@ -1594,9 +1594,10 @@ curl --httpsig-key 123a56fb72197633bc --httpsig-keyid &quot;my-key&quot; https:/
 <p class="level0"><a name="--httpsig-keyid"></a><span class="nroffip">--httpsig-keyid &lt;id&gt;</span> </p>
 <p class="level1">(HTTP) **WARNING**: this option is experimental. Do not use in production. </p>
 <p class="level1">The key identifier to include in the &quot;Signature-Input&quot; header when using HTTP Message Signatures. This value appears as the &quot;keyid&quot; parameter and allows the server to look up the correct verification key. </p>
+<p class="level1">The identifier may only contain printable ASCII characters. </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --httpsig-algo ed25519 --httpsig-key key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
+curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a> and <a class="emphasis" href="#--httpsig-key">--httpsig-key</a>. </p>
 <p class="level0"><a name="--ignore-content-length"></a><span class="nroffip">--ignore-content-length</span> </p>
