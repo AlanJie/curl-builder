@@ -1629,6 +1629,7 @@ curl --insecure https://example.com
 <p class="level2">Interface name and IP address or hostname. This syntax requires libcurl 8.9.0 or later. </p>
 <p class="level2">If the provided name does not match an existing interface, curl returns with error 45. </p>
 <p class="level0"><span class="nroffip"></span> </p>
+<p class="level1">If the URL host is an IPv6 link-local address without a zone ID, curl uses the named interface as its zone. </p>
 <p class="level1">curl does not support using network interface names for this option on Windows. </p>
 <p class="level1">That name resolve operation if a hostname is provided does <span Class="bold">not</span> use DNS-over-HTTPS even if <a class="emphasis" href="#--doh-url">--doh-url</a> is set. </p>
 <p class="level1">On Linux this option can be used to specify a <span Class="bold">VRF</span> (Virtual Routing and Forwarding) device, but the binary then needs to either have the <span Class="bold">CAP_NET_RAW</span> capability set or to be run as root. </p>
