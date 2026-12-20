@@ -513,6 +513,7 @@ https://fun.example/{&lt;number&gt;one,two,three}.jpg
 ftp://ftp.example.com/file[&lt;range&gt;1-100].txt
 </pre>
 <p class="level0">Setting the same glob name twice is an error. </p>
+<p class="level0">Starting in curl 8.25.0, ranges can be specified in the other direction, big to small, and then it iterates through the numbers or letters in that order. </p>
 <p class="level0">Switch off globbing with <a class="emphasis" href="#--globoff">--globoff</a>. </p><a name="VARIABLES"></a><h2 class="nroffsh">Variables</h2>
 <p class="level0">curl supports command line variables (added in 8.3.0). Set variables with <a class="emphasis" href="#--variable">--variable</a> name=content or <a class="emphasis" href="#--variable">--variable</a> name@file (where &quot;file&quot; can be stdin if set to a single dash (-)). </p>
 <p class="level0">Variable contents can be expanded in option parameters using &quot;{{name}}&quot; if the option name is prefixed with &quot;<span Class="emphasis">--expand-</span>&quot;. This gets the contents of the variable &quot;name&quot; inserted, or a blank if the name does not exist as a variable. Insert &quot;{{&quot; verbatim in the string by prefixing it with a backslash, like &quot;&bsol;{{&quot;. </p>
