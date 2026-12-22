@@ -2944,15 +2944,12 @@
     "type": "string",
     "category": "security",
     "popularity": 15,
-    "summary": "(FTP) Deprecated option (added in 8.17.0). It has no function anymore.",
-    "description": "(FTP) Deprecated option (added in 8.17.0). It has no function anymore.\n\nEnable Kerberos authentication and use. The level must be entered and should be one of \"clear\", \"safe\", \"confidential\", or \"private\". Should you use a level that is not one of these, \"private\" is used.\n\nIf --krb is provided several times, the last set value is used.\n\nExample:\n\nFor --krb to work, it requires that the underlying libcurl is built to support Kerberos. See also --delegation and --ssl.",
+    "summary": "Deprecated option (added in 8.17.0). It has no function anymore.",
+    "description": "Deprecated option (added in 8.17.0). It has no function anymore.\n\nIf --krb is provided several times, the last set value is used.\n\nSee also --delegation and --ssl.",
     "choices": [],
-    "examples": [
-      "curl --krb clear ftp://example.com/"
-    ],
+    "examples": [],
     "addedIn": null,
     "seeAlso": [
-      "--krb",
       "--delegation",
       "--ssl"
     ]
@@ -3439,7 +3436,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "Deprecated option. This has no functionality since 8.22.0.",
-    "description": "Deprecated option. This has no functionality since 8.22.0.\n\nSet TLS authentication type with HTTPS proxy. The only supported option is \"SRP\", for TLS-SRP. This option works only if the underlying libcurl is built with TLS-SRP support.\n\nEquivalent to --tlsauthtype but used in HTTPS proxy context.\n\nIf --proxy-tlsauthtype is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy, --proxy-tlsuser and --proxy-tlspassword.",
+    "description": "Deprecated option. This has no functionality since 8.22.0.\n\nIf --proxy-tlsauthtype is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy, --proxy-tlsuser and --proxy-tlspassword.",
     "choices": [],
     "examples": [
       "curl --proxy-tlsauthtype SRP -x https://proxy.example https://example.com"
@@ -3461,7 +3458,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "Deprecated option. This has no functionality since 8.22.0.",
-    "description": "Deprecated option. This has no functionality since 8.22.0.\n\nSet password to use with the TLS authentication method specified with --proxy-tlsauthtype when using HTTPS proxy. Requires that --proxy-tlsuser is set.\n\nThis option does not work with TLS 1.3.\n\nEquivalent to --tlspassword but used in HTTPS proxy context.\n\nIf --proxy-tlspassword is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-tlsuser.",
+    "description": "Deprecated option. This has no functionality since 8.22.0.\n\nIf --proxy-tlspassword is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-tlsuser.",
     "choices": [],
     "examples": [
       "curl --proxy-tlspassword passwd -x https://proxy.example https://example.com"
@@ -3482,7 +3479,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "Deprecated option. This has no functionality since 8.22.0.",
-    "description": "Deprecated option. This has no functionality since 8.22.0.\n\nSet username for use for HTTPS proxy with the TLS authentication method specified with --proxy-tlsauthtype. Requires that --proxy-tlspassword also is set.\n\nThis option does not work with TLS 1.3.\n\nIf --proxy-tlsuser is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-tlspassword.",
+    "description": "Deprecated option. This has no functionality since 8.22.0.\n\nIf --proxy-tlsuser is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-tlspassword.",
     "choices": [],
     "examples": [
       "curl --proxy-tlsuser smith -x https://proxy.example https://example.com"
@@ -3851,7 +3848,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "(TLS) Deprecated option. This has no functionality since 8.22.0.",
-    "description": "(TLS) Deprecated option. This has no functionality since 8.22.0.\n\nSet TLS authentication type. Currently, the only supported option is \"SRP\", for TLS-SRP. If --tlsuser and --tlspassword are specified but --tlsauthtype is not, then this option defaults to \"SRP\". This option works only if the underlying libcurl is built with TLS-SRP support, which requires OpenSSL or GnuTLS with TLS-SRP support.\n\nIf --tlsauthtype is provided several times, the last set value is used.\n\nExample:\n\nSee also --tlsuser.",
+    "description": "(TLS) Deprecated option. This has no functionality since 8.22.0.\n\nIf --tlsauthtype is provided several times, the last set value is used.\n\nExample:\n\nSee also --tlsuser.",
     "choices": [],
     "examples": [
       "curl --tlsauthtype SRP https://example.com"
@@ -3871,7 +3868,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "(TLS) Deprecated option. This has no functionality since 8.22.0.",
-    "description": "(TLS) Deprecated option. This has no functionality since 8.22.0.\n\nSet password to use with the TLS authentication method specified with --tlsauthtype. Requires that --tlsuser is set.\n\nThis option does not work with TLS 1.3.\n\nIf --tlspassword is provided several times, the last set value is used.\n\nExample:\n\nSee also --tlsuser.",
+    "description": "(TLS) Deprecated option. This has no functionality since 8.22.0.\n\nIf --tlspassword is provided several times, the last set value is used.\n\nExample:\n\nSee also --tlsuser.",
     "choices": [],
     "examples": [
       "curl --tlspassword pwd --tlsuser user https://example.com"
@@ -3891,7 +3888,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "(TLS) Deprecated option. This has no functionality since 8.22.0.",
-    "description": "(TLS) Deprecated option. This has no functionality since 8.22.0.\n\nSet username for use with the TLS authentication method specified with --tlsauthtype. Requires that --tlspassword also is set.\n\nThis option does not work with TLS 1.3.\n\nIf --tlsuser is provided several times, the last set value is used.\n\nExample:\n\nSee also --tlspassword.",
+    "description": "(TLS) Deprecated option. This has no functionality since 8.22.0.\n\nIf --tlsuser is provided several times, the last set value is used.\n\nExample:\n\nSee also --tlspassword.",
     "choices": [],
     "examples": [
       "curl --tlspassword pwd --tlsuser user https://example.com"
@@ -6586,7 +6583,7 @@
     "description": "(IMAP) Specify additional behavior to apply to uploaded files. Flags are specified as either a single flag value or a comma-separated list of flag values. These values are case-sensitive and may be negated by prepending them with a '-' character. Currently the following flag values are accepted: answered, deleted, draft, flagged, and seen. The currently accepted flag values are used to set flags on IMAP uploads.\n\nIf --upload-flags is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.13.0. See also --upload-file.",
     "choices": [],
     "examples": [
-      "curl --upload-flags Flagged,!Seen --upload-file local/dir/file https://example.com"
+      "curl --upload-flags flagged,-seen --upload-file local/dir/file https://example.com"
     ],
     "addedIn": "8.13.0.",
     "seeAlso": [

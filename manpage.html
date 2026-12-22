@@ -1747,13 +1747,9 @@ curl --knownhosts filename --key here https://example.com
 </pre>
 <p class="level1">Added in 8.17.0. See also <a class="emphasis" href="#--hostpubsha256">--hostpubsha256</a>, <a class="emphasis" href="#--hostpubmd5">--hostpubmd5</a>, <a class="emphasis" href="#--insecure">--insecure</a> and <a class="emphasis" href="#--key">--key</a>. </p>
 <p class="level0"><a name="--krb"></a><span class="nroffip">--krb &lt;level&gt;</span> </p>
-<p class="level1">(FTP) Deprecated option (added in 8.17.0). It has no function anymore. </p>
-<p class="level1">Enable Kerberos authentication and use. The level must be entered and should be one of &quot;clear&quot;, &quot;safe&quot;, &quot;confidential&quot;, or &quot;private&quot;. Should you use a level that is not one of these, &quot;private&quot; is used. </p>
+<p class="level1">Deprecated option (added in 8.17.0). It has no function anymore. </p>
 <p class="level1">If <a class="emphasis" href="#--krb">--krb</a> is provided several times, the last set value is used. </p>
-<p class="level1">Example: </p><pre class="level1">
-curl --krb clear ftp://example.com/
-</pre>
-<p class="level1">For <a class="emphasis" href="#--krb">--krb</a> to work, it requires that the underlying libcurl is built to support Kerberos. See also <a class="emphasis" href="#--delegation">--delegation</a> and <a class="emphasis" href="#--ssl">--ssl</a>. </p>
+<p class="level1">See also <a class="emphasis" href="#--delegation">--delegation</a> and <a class="emphasis" href="#--ssl">--ssl</a>. </p>
 <p class="level0"><a name="--libcurl"></a><span class="nroffip">--libcurl &lt;file&gt;</span> </p>
 <p class="level1">Append this option to any ordinary curl command line, and you get libcurl-using C source code written to the file that does the equivalent of what your command-line operation does. </p>
 <p class="level1">The source code output should be considered example code and is not production ready. You must double-check that the code actually does what you want it do. </p>
@@ -2502,8 +2498,6 @@ curl --proxy-tls13-ciphers TLS_AES_128_GCM_SHA256 -x proxy https://example.com
 <p class="level1">See also <a class="emphasis" href="#--proxy-ciphers">--proxy-ciphers</a>, <a class="emphasis" href="#--tls13-ciphers">--tls13-ciphers</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-tlsauthtype"></a><span class="nroffip">--proxy-tlsauthtype &lt;type&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set TLS authentication type with HTTPS proxy. The only supported option is &quot;SRP&quot;, for TLS-SRP. This option works only if the underlying libcurl is built with TLS-SRP support. </p>
-<p class="level1">Equivalent to <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlsauthtype">--proxy-tlsauthtype</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --proxy-tlsauthtype SRP -x https://proxy.example https://example.com
@@ -2511,9 +2505,6 @@ curl --proxy-tlsauthtype SRP -x https://proxy.example https://example.com
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a> and <a class="emphasis" href="#--proxy-tlspassword">--proxy-tlspassword</a>. </p>
 <p class="level0"><a name="--proxy-tlspassword"></a><span class="nroffip">--proxy-tlspassword &lt;string&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set password to use with the TLS authentication method specified with <a class="emphasis" href="#--proxy-tlsauthtype">--proxy-tlsauthtype</a> when using HTTPS proxy. Requires that <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a> is set. </p>
-<p class="level1">This option does not work with TLS 1.3. </p>
-<p class="level1">Equivalent to <a class="emphasis" href="#--tlspassword">--tlspassword</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlspassword">--proxy-tlspassword</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --proxy-tlspassword passwd -x https://proxy.example https://example.com
@@ -2521,8 +2512,6 @@ curl --proxy-tlspassword passwd -x https://proxy.example https://example.com
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a>. </p>
 <p class="level0"><a name="--proxy-tlsuser"></a><span class="nroffip">--proxy-tlsuser &lt;name&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set username for use for HTTPS proxy with the TLS authentication method specified with <a class="emphasis" href="#--proxy-tlsauthtype">--proxy-tlsauthtype</a>. Requires that <a class="emphasis" href="#--proxy-tlspassword">--proxy-tlspassword</a> also is set. </p>
-<p class="level1">This option does not work with TLS 1.3. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --proxy-tlsuser smith -x https://proxy.example https://example.com
@@ -3181,7 +3170,6 @@ curl --tls13-ciphers TLS_AES_128_GCM_SHA256 https://example.com
 <p class="level1">See also <a class="emphasis" href="#--ciphers">--ciphers</a>, <a class="emphasis" href="#--proxy-tls13-ciphers">--proxy-tls13-ciphers</a> and <a class="emphasis" href="#--curves">--curves</a>. </p>
 <p class="level0"><a name="--tlsauthtype"></a><span class="nroffip">--tlsauthtype &lt;type&gt;</span> </p>
 <p class="level1">(TLS) Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set TLS authentication type. Currently, the only supported option is &quot;SRP&quot;, for TLS-SRP. If <a class="emphasis" href="#--tlsuser">--tlsuser</a> and <a class="emphasis" href="#--tlspassword">--tlspassword</a> are specified but <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> is not, then this option defaults to &quot;SRP&quot;. This option works only if the underlying libcurl is built with TLS-SRP support, which requires OpenSSL or GnuTLS with TLS-SRP support. </p>
 <p class="level1">If <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --tlsauthtype SRP https://example.com
@@ -3189,8 +3177,6 @@ curl --tlsauthtype SRP https://example.com
 <p class="level1">See also <a class="emphasis" href="#--tlsuser">--tlsuser</a>. </p>
 <p class="level0"><a name="--tlspassword"></a><span class="nroffip">--tlspassword &lt;string&gt;</span> </p>
 <p class="level1">(TLS) Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set password to use with the TLS authentication method specified with <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a>. Requires that <a class="emphasis" href="#--tlsuser">--tlsuser</a> is set. </p>
-<p class="level1">This option does not work with TLS 1.3. </p>
 <p class="level1">If <a class="emphasis" href="#--tlspassword">--tlspassword</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --tlspassword pwd --tlsuser user https://example.com
@@ -3198,8 +3184,6 @@ curl --tlspassword pwd --tlsuser user https://example.com
 <p class="level1">See also <a class="emphasis" href="#--tlsuser">--tlsuser</a>. </p>
 <p class="level0"><a name="--tlsuser"></a><span class="nroffip">--tlsuser &lt;name&gt;</span> </p>
 <p class="level1">(TLS) Deprecated option. This has no functionality since 8.22.0. </p>
-<p class="level1">Set username for use with the TLS authentication method specified with <a class="emphasis" href="#--tlsauthtype">--tlsauthtype</a>. Requires that <a class="emphasis" href="#--tlspassword">--tlspassword</a> also is set. </p>
-<p class="level1">This option does not work with TLS 1.3. </p>
 <p class="level1">If <a class="emphasis" href="#--tlsuser">--tlsuser</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --tlspassword pwd --tlsuser user https://example.com
@@ -3333,7 +3317,7 @@ curl -T file -T file2 https://example.com https://example.com
 <p class="level1">(IMAP) Specify additional behavior to apply to uploaded files. Flags are specified as either a single flag value or a comma-separated list of flag values. These values are case-sensitive and may be negated by prepending them with a &apos;-&apos; character. Currently the following flag values are accepted: answered, deleted, draft, flagged, and seen. The currently accepted flag values are used to set flags on IMAP uploads. </p>
 <p class="level1">If <a class="emphasis" href="#--upload-flags">--upload-flags</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --upload-flags Flagged,!Seen --upload-file local/dir/file https://example.com
+curl --upload-flags flagged,-seen --upload-file local/dir/file https://example.com
 </pre>
 <p class="level1">Added in 8.13.0. See also <a class="emphasis" href="#--upload-file">--upload-file</a>. </p>
 <p class="level0"><a name="--url"></a><span class="nroffip">--url &lt;url/file&gt;</span> </p>
