@@ -475,7 +475,7 @@
 <a name="NAME"></a><h2 class="nroffsh">Name</h2>
 <p class="level0">curl - transfer a URL </p><a name="SYNOPSIS"></a><h2 class="nroffsh">Synopsis</h2>
 <p class="level0"><span Class="bold">curl [options / URLs]</span> </p><a name="DESCRIPTION"></a><h2 class="nroffsh">Description</h2>
-<p class="level0"><span Class="bold">curl</span> is a tool for transferring data from or to a server using URLs. It supports these protocols: DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, MQTTS, POP3, POP3S, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET, TFTP, WS and WSS. </p>
+<p class="level0"><span Class="bold">curl</span> is a tool for transferring data from or to a server using URLs. It supports these protocols: DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, MQTTS, POP3, POP3S, RTSP, RTSPS, SCP, SFTP, SMTP, SMTPS, TELNET, TFTP, WS and WSS. </p>
 <p class="level0">curl is powered by libcurl for all transfer-related features. See <a Class="emphasis" href="../libcurl/c/libcurl.html">libcurl</a> for details. </p><a name="URL"></a><h2 class="nroffsh">Url</h2>
 <p class="level0">The URL syntax is protocol-dependent. </p>
 <p class="level0">If you provide a URL without a leading &quot;protocol://&quot; scheme, curl guesses what protocol you want. It then defaults to HTTP but assumes others based on often-used hostname prefixes. For example, for hostnames starting with &quot;ftp.&quot; curl assumes you want FTP. </p>
@@ -570,7 +570,7 @@ https://example.com/
 <p class="level0">If you want a progress meter for HTTP POST or PUT requests, you need to redirect the response output to a file, using shell redirect (&gt;), <a class="emphasis" href="#--output">--output</a> or similar. </p>
 <p class="level0">This does not apply to FTP upload as that operation does not spit out any response data to the terminal. </p>
 <p class="level0">If you prefer a progress bar instead of the regular meter, <a class="emphasis" href="#--progress-bar">--progress-bar</a> is your friend. You can also disable the progress meter completely with the <a class="emphasis" href="#--silent">--silent</a> option. </p><a name="VERSION"></a><h2 class="nroffsh">Version</h2>
-<p class="level0">This man page describes curl 8.24.1. If you use a later version, chances are this man page does not fully document it. If you use an earlier version, this document tries to include version information about which specific version that introduced changes. </p>
+<p class="level0">This man page describes curl 8.25.0. If you use a later version, chances are this man page does not fully document it. If you use an earlier version, this document tries to include version information about which specific version that introduced changes. </p>
 <p class="level0">You can always learn which the latest curl version is by running </p><pre class="level0">
 curl https://curl.se/info
 </pre>
@@ -627,7 +627,7 @@ curl --aws-sigv4 &quot;aws:amz:us-east-2:es&quot; --user &quot;key:secret&quot; 
 </pre>
 <p class="level1">Added in 7.75.0. See also <a class="emphasis" href="#--basic">--basic</a> and <a class="emphasis" href="#--user">--user</a>. </p>
 <p class="level0"><a name="--basic"></a><span class="nroffip">--basic</span> </p>
-<p class="level1">(HTTP) Use HTTP Basic authentication with the remote host. This method is the default and this option is usually pointless, unless you use it to override a previously set option that sets a different authentication method (such as <a class="emphasis" href="#--ntlm">--ntlm</a>, <a class="emphasis" href="#--digest">--digest</a>, or <a class="emphasis" href="#--negotiate">--negotiate</a>). </p>
+<p class="level1">(HTTP) Use HTTP Basic authentication with the remote host. This method is the default and this option is usually pointless. It does not disable other previously enabled authentication methods. </p>
 <p class="level1">Used together with <a class="emphasis" href="#--user">--user</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--basic">--basic</a> multiple times has no extra effect. Disable it again with --no-basic. </p>
 <p class="level1">Example: </p><pre class="level1">
@@ -736,7 +736,7 @@ url = &quot;example.com&quot;
 output = &quot;curlhere.html&quot;
 user-agent = &quot;superagent/1.0&quot;
 &nbsp;
-&#35; and fetch another URL too
+&#35; fetch another URL with separate options
 url = &quot;example.com/docs/manpage.html&quot;
 -O
 referer = &quot;http://nowhereatall.example.com/&quot;
@@ -944,6 +944,7 @@ curl --delegation &quot;none&quot; https://example.com
 <p class="level1">See also <a class="emphasis" href="#--insecure">--insecure</a> and <a class="emphasis" href="#--ssl">--ssl</a>. </p>
 <p class="level0"><a name="--digest"></a><span class="nroffip">--digest</span> </p>
 <p class="level1">(HTTP) Enable HTTP Digest authentication. This authentication scheme avoids sending the password over the wire in clear text. Use this in combination with the normal <a class="emphasis" href="#--user">--user</a> option to set username and password. </p>
+<p class="level1">To disable Digest authentication after it has been enabled, use <span Class="emphasis">--no-digest</span>. This does not disable other enabled authentication methods. </p>
 <p class="level1">Providing <a class="emphasis" href="#--digest">--digest</a> multiple times has no extra effect. Disable it again with --no-digest. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl -u name:password --digest https://example.com
@@ -1026,7 +1027,7 @@ curl --doh-cert-status --doh-url https://doh.example https://example.com
 <p class="level0"><a name="--doh-insecure"></a><span class="nroffip">--doh-insecure</span> </p>
 <p class="level1">(DNS) By default, every connection curl makes to a DoH server is verified to be secure before the transfer takes place. This option tells curl to skip the verification step and proceed without checking. </p>
 <p class="level1"><span Class="bold">WARNING</span>: using this option makes the DoH transfer and name resolution insecure. </p>
-<p class="level1">This option is equivalent to <a class="emphasis" href="#--insecure">--insecure</a> and <a class="emphasis" href="#--proxy-insecure">--proxy-insecure</a> but used for DoH (DNS-over-HTTPS) only. </p>
+<p class="level1">This option is equivalent to <a class="emphasis" href="#--insecure">--insecure</a> but used for DoH (DNS-over-HTTPS) only. It does not affect the verification of an HTTPS proxy. </p>
 <p class="level1">Providing <a class="emphasis" href="#--doh-insecure">--doh-insecure</a> multiple times has no extra effect. Disable it again with --no-doh-insecure. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --doh-insecure --doh-url https://doh.example https://example.com
@@ -1035,6 +1036,7 @@ curl --doh-insecure --doh-url https://doh.example https://example.com
 <p class="level0"><a name="--doh-url"></a><span class="nroffip">--doh-url &lt;URL&gt;</span> </p>
 <p class="level1">(DNS) Specify which DNS-over-HTTPS (DoH) server to use to resolve hostnames, instead of using the default name resolver mechanism. The URL must be HTTPS. </p>
 <p class="level1">Some SSL options that you set for your transfer also apply to DoH since the name lookups take place over SSL. The certificate verification settings are not inherited but are controlled separately via <a class="emphasis" href="#--doh-insecure">--doh-insecure</a> and <a class="emphasis" href="#--doh-cert-status">--doh-cert-status</a>. </p>
+<p class="level1">DoH does not use the proxy options that you set for your transfer, such as <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--noproxy">--noproxy</a> and <a class="emphasis" href="#--proxy-cacert">--proxy-cacert</a>. It does use a proxy set with the &quot;HTTPS_PROXY&quot; or &quot;ALL_PROXY&quot; environment variable, unless &quot;NO_PROXY&quot; matches the DoH server. </p>
 <p class="level1">By default, DoH is bypassed when initially looking up DNS records of the DoH server. You can specify the IP address(es) of the DoH server with <a class="emphasis" href="#--resolve">--resolve</a> to avoid this. </p>
 <p class="level1">This option is unset if an empty string &quot;&quot; is used as the URL. (Added in 7.85.0) </p>
 <p class="level1">If <a class="emphasis" href="#--doh-url">--doh-url</a> is provided several times, the last set value is used. </p>
@@ -1401,7 +1403,7 @@ curl --happy-eyeballs-timeout-ms 500 https://example.com
 <p class="level1">It replaces <a class="emphasis" href="#--haproxy-protocol">--haproxy-protocol</a> if used, it is not necessary to specify both flags. </p>
 <p class="level1">If <a class="emphasis" href="#--haproxy-clientip">--haproxy-clientip</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --haproxy-clientip $IP
+curl --haproxy-clientip 192.0.2.1 https://example.com
 </pre>
 <p class="level1">Added in 8.2.0. See also <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--haproxy-protocol"></a><span class="nroffip">--haproxy-protocol</span> </p>
@@ -1654,13 +1656,13 @@ curl --ip-tos CS5 https://example.com
 <p class="level1">(IPFS) Specify which gateway to use for IPFS and IPNS URLs. Not specifying this instead makes curl check if the IPFS_GATEWAY environment variable is set, or if a &quot;~/.ipfs/gateway&quot; file holding the gateway URL exists. </p>
 <p class="level1">If you run a local IPFS node, this gateway is by default available under &quot;<a href="http://localhost:8080&quot;.">http://localhost:8080&quot;.</a> A full example URL would look like: </p><pre class="level1">
 curl --ipfs-gateway http://localhost:8080 &bsol;
-&nbsp;  ipfs://bafybeigagd5nmnn2iys2f3
+&nbsp;  ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T
 </pre>
 <p class="level1">There are many public IPFS gateways. See for example: <a href="https://ipfs.github.io/public-gateway-checker/">https://ipfs.github.io/public-gateway-checker/</a> </p>
 <p class="level1">If you opt to go for a remote gateway you need to be aware that you completely trust the gateway. This might be fine in local gateways that you host yourself. With remote gateways there could potentially be malicious actors returning you data that does not match the request you made, inspect or even interfere with the request. You may not notice this when using curl. A mitigation could be to go for a &quot;trustless&quot; gateway. This means you locally verify the data. Consult the docs page on trusted vs trustless: <a href="https://docs.ipfs.tech/reference/http/gateway/&#35;trusted-vs-trustless">https://docs.ipfs.tech/reference/http/gateway/&#35;trusted-vs-trustless</a> </p>
 <p class="level1">If <a class="emphasis" href="#--ipfs-gateway">--ipfs-gateway</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --ipfs-gateway https://example.com ipfs://
+curl ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T --ipfs-gateway https://example.com
 </pre>
 <p class="level1">Added in 8.4.0. See also <a class="emphasis" href="#--help">--help</a> and <a class="emphasis" href="#--manual">--manual</a>. </p>
 <p class="level0"><a name="-4"></a><a name="--ipv4"></a><span class="nroffip">-4, --ipv4</span> </p>
@@ -3351,6 +3353,7 @@ curl --url-query &quot;+name=%20foo&quot; https://example.com
 <p class="level1">Added in 7.87.0. See also <a class="emphasis" href="#--data-urlencode">--data-urlencode</a> and <a class="emphasis" href="#--get">--get</a>. </p>
 <p class="level0"><a name="-B"></a><a name="--use-ascii"></a><span class="nroffip">-B, --use-ascii</span> </p>
 <p class="level1">(FTP LDAP TFTP) Enable ASCII transfer mode. For FTP, this can also be enforced by using a URL that ends with &quot;;type=A&quot;. For TFTP, this can also be enforced by using a URL that ends with &quot;;mode=netascii&quot;. This option causes data sent to stdout to be in text mode for Win32 systems. </p>
+<p class="level1">On systems other than Windows, TFTP uploads in this mode are sent as &quot;netascii&quot;: each &quot;LF&quot; is sent as &quot;CR LF&quot; and each &quot;CR&quot; as &quot;CR NUL&quot;. </p>
 <p class="level1">Providing <a class="emphasis" href="#--use-ascii">--use-ascii</a> multiple times has no extra effect. Disable it again with --no-use-ascii. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl -B ftp://example.com/README
@@ -3372,7 +3375,7 @@ curl -u user:secret https://example.com
 <p class="level0"><a name="-A"></a><a name="--user-agent"></a><span class="nroffip">-A, --user-agent &lt;name&gt;</span> </p>
 <p class="level1">(HTTP) Specify the User-Agent string to send to the HTTP server. To encode blanks in the string, surround the string with single or double quote marks. This header can also be set with the <a class="emphasis" href="#--header">--header</a> or the <a class="emphasis" href="#--proxy-header">--proxy-header</a> options. </p>
 <p class="level1">If you give an empty argument to <a class="emphasis" href="#--user-agent">--user-agent</a> (&quot;&quot;), it removes the header completely from the request. If you prefer a blank header, you can set it to a single space (&quot; &quot;). </p>
-<p class="level1">By default, curl uses curl/VERSION, such as User-Agent: curl/8.24.1. </p>
+<p class="level1">By default, curl uses curl/VERSION, such as User-Agent: curl/8.25.0. </p>
 <p class="level1">If <a class="emphasis" href="#--user-agent">--user-agent</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl -A &quot;Agent 007&quot; https://example.com

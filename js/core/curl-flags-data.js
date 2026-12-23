@@ -396,7 +396,7 @@
     "category": "http",
     "popularity": 90,
     "summary": "(HTTP) Specify the User-Agent string to send to the HTTP server. To encode blanks in the string, surround the string with single or double quote marks. This header can also be set with the --header or the --proxy-header options.",
-    "description": "(HTTP) Specify the User-Agent string to send to the HTTP server. To encode blanks in the string, surround the string with single or double quote marks. This header can also be set with the --header or the --proxy-header options.\n\nIf you give an empty argument to --user-agent (\"\"), it removes the header completely from the request. If you prefer a blank header, you can set it to a single space (\" \").\n\nBy default, curl uses curl/VERSION, such as User-Agent: curl/8.24.1.\n\nIf --user-agent is provided several times, the last set value is used.\n\nExample:\n\nSee also --header and --proxy-header.",
+    "description": "(HTTP) Specify the User-Agent string to send to the HTTP server. To encode blanks in the string, surround the string with single or double quote marks. This header can also be set with the --header or the --proxy-header options.\n\nIf you give an empty argument to --user-agent (\"\"), it removes the header completely from the request. If you prefer a blank header, you can set it to a single space (\" \").\n\nBy default, curl uses curl/VERSION, such as User-Agent: curl/8.25.0.\n\nIf --user-agent is provided several times, the last set value is used.\n\nExample:\n\nSee also --header and --proxy-header.",
     "choices": [],
     "examples": [
       "curl -A \"Agent 007\" https://example.com"
@@ -898,7 +898,7 @@
     "category": "auth",
     "popularity": 80,
     "summary": "(HTTP) Enable HTTP Digest authentication. This authentication scheme avoids sending the password over the wire in clear text. Use this in combination with the normal --user option to set username and password.",
-    "description": "(HTTP) Enable HTTP Digest authentication. This authentication scheme avoids sending the password over the wire in clear text. Use this in combination with the normal --user option to set username and password.\n\nProviding --digest multiple times has no extra effect. Disable it again with --no-digest.\n\nExample:\n\nSee also --user, --proxy-digest and --anyauth.",
+    "description": "(HTTP) Enable HTTP Digest authentication. This authentication scheme avoids sending the password over the wire in clear text. Use this in combination with the normal --user option to set username and password.\n\nTo disable Digest authentication after it has been enabled, use --no-digest. This does not disable other enabled authentication methods.\n\nProviding --digest multiple times has no extra effect. Disable it again with --no-digest.\n\nExample:\n\nSee also --user, --proxy-digest and --anyauth.",
     "choices": [],
     "examples": [
       "curl -u name:password --digest https://example.com"
@@ -1189,7 +1189,7 @@
     "description": "Specify a text file to read curl arguments from. The command line arguments found in the text file are used as if they were provided on the command line.\n\nOptions and their parameters must be specified on the same line in the file, separated by whitespace, colon, or the equals sign. Long option names can optionally be given in the config file without the initial double dashes and if so, the colon or equals characters can be used as separators. If the option is specified with one or two dashes, there can be no colon or equals character between the option and its parameter.\n\nIf the parameter contains whitespace or starts with a colon (:) or equals sign (=), it must be specified enclosed within double quotes (\"like this\"). Within double quotes the following escape sequences are available: \\ \\\", \\t, \\n, \\r and \\v. A backslash preceding any other letter is ignored.\n\nIf the first non-blank column of a config line is a '#' character, that line is treated as a comment.\n\nOnly write one option per physical line in the config file. A single line is required to be no more than 10 megabytes (since 8.2.0).\n\nSpecify the filename to --config as minus \"-\" to make curl read the file from stdin.\n\nNote that to be able to specify a URL in the config file, you need to specify it using the --url option, and not by writing the URL on its own line. It could look similar to this:\n\nWhen curl is invoked, it (unless --disable is used) checks for a default config file and uses it if found, even when --config is used. The default config file is checked for in the following places in this order:\n\n1) \"$CURL_HOME/.curlrc\"\n\n2) \"$XDG_CONFIG_HOME/curlrc\" (Added in 7.73.0)\n\n3) \"$HOME/.curlrc\"\n\n4) Windows: \"%USERPROFILE%\\.curlrc\"\n\n5) Windows: \"%APPDATA%\\.curlrc\"\n\n6) Windows: \"%USERPROFILE%\\Application Data\\.curlrc\"\n\n7) Non-Windows: use getpwuid to find the home directory\n\n8) On Windows, if it finds no .curlrc file in the sequence described above, it checks for one in the same directory the curl executable is placed.\n\nOn Windows two filenames are checked per location: .curlrc and _curlrc, preferring the former. Older versions on Windows checked for _curlrc only.\n\n--config can be used several times in a command line.\n\nExample:\n\nSee also --disable.",
     "choices": [],
     "examples": [
-      "url = \"https://curl.se/docs/\"\n \n# --- Example file ---\n# this is a comment\nurl = \"example.com\"\noutput = \"curlhere.html\"\nuser-agent = \"superagent/1.0\"\n \n# and fetch another URL too\nurl = \"example.com/docs/manpage.html\"\n-O\nreferer = \"http://nowhereatall.example.com/\"\n# --- End of example file ---",
+      "url = \"https://curl.se/docs/\"\n \n# --- Example file ---\n# this is a comment\nurl = \"example.com\"\noutput = \"curlhere.html\"\nuser-agent = \"superagent/1.0\"\n \n# fetch another URL with separate options\nurl = \"example.com/docs/manpage.html\"\n-O\nreferer = \"http://nowhereatall.example.com/\"\n# --- End of example file ---",
       "curl --config file.txt https://example.com"
     ],
     "addedIn": "7.73.0",
@@ -2581,7 +2581,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "(DNS) By default, every connection curl makes to a DoH server is verified to be secure before the transfer takes place. This option tells curl to skip the verification step and proceed without checking.",
-    "description": "(DNS) By default, every connection curl makes to a DoH server is verified to be secure before the transfer takes place. This option tells curl to skip the verification step and proceed without checking.\n\nWARNING: using this option makes the DoH transfer and name resolution insecure.\n\nThis option is equivalent to --insecure and --proxy-insecure but used for DoH (DNS-over-HTTPS) only.\n\nProviding --doh-insecure multiple times has no extra effect. Disable it again with --no-doh-insecure.\n\nExample:\n\nAdded in 7.76.0. See also --doh-url, --insecure and --proxy-insecure.",
+    "description": "(DNS) By default, every connection curl makes to a DoH server is verified to be secure before the transfer takes place. This option tells curl to skip the verification step and proceed without checking.\n\nWARNING: using this option makes the DoH transfer and name resolution insecure.\n\nThis option is equivalent to --insecure but used for DoH (DNS-over-HTTPS) only. It does not affect the verification of an HTTPS proxy.\n\nProviding --doh-insecure multiple times has no extra effect. Disable it again with --no-doh-insecure.\n\nExample:\n\nAdded in 7.76.0. See also --doh-url, --insecure and --proxy-insecure.",
     "choices": [],
     "examples": [
       "curl --doh-insecure --doh-url https://doh.example https://example.com"
@@ -2603,7 +2603,7 @@
     "category": "security",
     "popularity": 15,
     "summary": "(DNS) Specify which DNS-over-HTTPS (DoH) server to use to resolve hostnames, instead of using the default name resolver mechanism. The URL must be HTTPS.",
-    "description": "(DNS) Specify which DNS-over-HTTPS (DoH) server to use to resolve hostnames, instead of using the default name resolver mechanism. The URL must be HTTPS.\n\nSome SSL options that you set for your transfer also apply to DoH since the name lookups take place over SSL. The certificate verification settings are not inherited but are controlled separately via --doh-insecure and --doh-cert-status.\n\nBy default, DoH is bypassed when initially looking up DNS records of the DoH server. You can specify the IP address(es) of the DoH server with --resolve to avoid this.\n\nThis option is unset if an empty string \"\" is used as the URL. (Added in 7.85.0)\n\nIf --doh-url is provided several times, the last set value is used.\n\nExamples:\n\nSee also --doh-insecure.",
+    "description": "(DNS) Specify which DNS-over-HTTPS (DoH) server to use to resolve hostnames, instead of using the default name resolver mechanism. The URL must be HTTPS.\n\nSome SSL options that you set for your transfer also apply to DoH since the name lookups take place over SSL. The certificate verification settings are not inherited but are controlled separately via --doh-insecure and --doh-cert-status.\n\nDoH does not use the proxy options that you set for your transfer, such as --proxy, --noproxy and --proxy-cacert. It does use a proxy set with the \"HTTPS_PROXY\" or \"ALL_PROXY\" environment variable, unless \"NO_PROXY\" matches the DoH server.\n\nBy default, DoH is bypassed when initially looking up DNS records of the DoH server. You can specify the IP address(es) of the DoH server with --resolve to avoid this.\n\nThis option is unset if an empty string \"\" is used as the URL. (Added in 7.85.0)\n\nIf --doh-url is provided several times, the last set value is used.\n\nExamples:\n\nSee also --doh-insecure.",
     "choices": [],
     "examples": [
       "curl --doh-url https://doh.example https://example.com\ncurl --doh-url https://doh.example --resolve doh.example:443:192.0.2.1 https://example.com"
@@ -2870,8 +2870,8 @@
     "description": "(IPFS) Specify which gateway to use for IPFS and IPNS URLs. Not specifying this instead makes curl check if the IPFS_GATEWAY environment variable is set, or if a \"~/.ipfs/gateway\" file holding the gateway URL exists.\n\nIf you run a local IPFS node, this gateway is by default available under \"http://localhost:8080\". A full example URL would look like:\n\nThere are many public IPFS gateways. See for example: https://ipfs.github.io/public-gateway-checker/\n\nIf you opt to go for a remote gateway you need to be aware that you completely trust the gateway. This might be fine in local gateways that you host yourself. With remote gateways there could potentially be malicious actors returning you data that does not match the request you made, inspect or even interfere with the request. You may not notice this when using curl. A mitigation could be to go for a \"trustless\" gateway. This means you locally verify the data. Consult the docs page on trusted vs trustless: https://docs.ipfs.tech/reference/http/gateway/#trusted-vs-trustless\n\nIf --ipfs-gateway is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.4.0. See also --help and --manual.",
     "choices": [],
     "examples": [
-      "curl --ipfs-gateway http://localhost:8080 \\\n   ipfs://bafybeigagd5nmnn2iys2f3",
-      "curl --ipfs-gateway https://example.com ipfs://"
+      "curl --ipfs-gateway http://localhost:8080 \\\n   ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T",
+      "curl ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T --ipfs-gateway https://example.com"
     ],
     "addedIn": "8.4.0.",
     "seeAlso": [
@@ -4796,8 +4796,8 @@
     "type": "boolean",
     "category": "auth",
     "popularity": 15,
-    "summary": "(HTTP) Use HTTP Basic authentication with the remote host. This method is the default and this option is usually pointless, unless you use it to override a previously set option that sets a different authentication method (such as --ntlm, --digest, or --negotiate).",
-    "description": "(HTTP) Use HTTP Basic authentication with the remote host. This method is the default and this option is usually pointless, unless you use it to override a previously set option that sets a different authentication method (such as --ntlm, --digest, or --negotiate).\n\nUsed together with --user.\n\nProviding --basic multiple times has no extra effect. Disable it again with --no-basic.\n\nExample:\n\nSee also --proxy-basic.",
+    "summary": "(HTTP) Use HTTP Basic authentication with the remote host. This method is the default and this option is usually pointless. It does not disable other previously enabled authentication methods.",
+    "description": "(HTTP) Use HTTP Basic authentication with the remote host. This method is the default and this option is usually pointless. It does not disable other previously enabled authentication methods.\n\nUsed together with --user.\n\nProviding --basic multiple times has no extra effect. Disable it again with --no-basic.\n\nExample:\n\nSee also --proxy-basic.",
     "choices": [],
     "examples": [
       "curl -u name:password --basic https://example.com"
@@ -5421,7 +5421,7 @@
     "description": "(HTTP) Set a client IP in HAProxy PROXY protocol v1 header at the beginning of the connection.\n\nFor valid requests, IPv4 addresses must be indicated as a series of exactly 4 integers in the range [0..255] inclusive written in decimal representation separated by exactly one dot between each other. Heading zeroes are not permitted in front of numbers in order to avoid any possible confusion with octal numbers. IPv6 addresses must be indicated as series of 4 hexadecimal digits (upper or lower case) delimited by colons between each other, with the acceptance of one double colon sequence to replace the largest acceptable range of consecutive zeroes. The total number of decoded bits must be exactly 128.\n\nOtherwise, any string can be accepted for the client IP and get sent.\n\nIt replaces --haproxy-protocol if used, it is not necessary to specify both flags.\n\nIf --haproxy-clientip is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.2.0. See also --proxy.",
     "choices": [],
     "examples": [
-      "curl --haproxy-clientip $IP"
+      "curl --haproxy-clientip 192.0.2.1 https://example.com"
     ],
     "addedIn": "8.2.0.",
     "seeAlso": [
@@ -6600,7 +6600,7 @@
     "category": "protocol",
     "popularity": 15,
     "summary": "(FTP LDAP TFTP) Enable ASCII transfer mode. For FTP, this can also be enforced by using a URL that ends with \";type=A\". For TFTP, this can also be enforced by using a URL that ends with \";mode=netascii\". This option causes data sent to stdout to be in text mode for Win32 systems.",
-    "description": "(FTP LDAP TFTP) Enable ASCII transfer mode. For FTP, this can also be enforced by using a URL that ends with \";type=A\". For TFTP, this can also be enforced by using a URL that ends with \";mode=netascii\". This option causes data sent to stdout to be in text mode for Win32 systems.\n\nProviding --use-ascii multiple times has no extra effect. Disable it again with --no-use-ascii.\n\nExample:\n\nSee also --crlf and --data-ascii.",
+    "description": "(FTP LDAP TFTP) Enable ASCII transfer mode. For FTP, this can also be enforced by using a URL that ends with \";type=A\". For TFTP, this can also be enforced by using a URL that ends with \";mode=netascii\". This option causes data sent to stdout to be in text mode for Win32 systems.\n\nOn systems other than Windows, TFTP uploads in this mode are sent as \"netascii\": each \"LF\" is sent as \"CR LF\" and each \"CR\" as \"CR NUL\".\n\nProviding --use-ascii multiple times has no extra effect. Disable it again with --no-use-ascii.\n\nExample:\n\nSee also --crlf and --data-ascii.",
     "choices": [],
     "examples": [
       "curl -B ftp://example.com/README"
