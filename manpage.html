@@ -623,7 +623,8 @@ curl --upload-file local --append ftp://example.com/
 <p class="level1">The service argument is a string that points to a function provided by a cloud (service-code) when the service name is omitted from the endpoint. </p>
 <p class="level1">If <a class="emphasis" href="#--aws-sigv4">--aws-sigv4</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --aws-sigv4 &quot;aws:amz:us-east-2:es&quot; --user &quot;key:secret&quot; https://example.com
+curl --aws-sigv4 &quot;aws:amz:us-east-2:es&quot; --user &quot;key:secret&quot; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 7.75.0. See also <a class="emphasis" href="#--basic">--basic</a> and <a class="emphasis" href="#--user">--user</a>. </p>
 <p class="level0"><a name="--basic"></a><span class="nroffip">--basic</span> </p>
@@ -700,7 +701,8 @@ curl --cert-type PEM --cert file https://example.com
 <p class="level1"><a href="https://curl.se/docs/ssl-ciphers.html">https://curl.se/docs/ssl-ciphers.html</a> </p>
 <p class="level1">If <a class="emphasis" href="#--ciphers">--ciphers</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256 https://example.com
+curl --ciphers ECDHE-ECDSA-AES128-GCM-SHA256:&bsol;
+&nbsp;   ECDHE-RSA-AES128-GCM-SHA256 https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--tls13-ciphers">--tls13-ciphers</a>, <a class="emphasis" href="#--proxy-ciphers">--proxy-ciphers</a> and <a class="emphasis" href="#--curves">--curves</a>. </p>
 <p class="level0"><a name="--compressed"></a><span class="nroffip">--compressed</span> </p>
@@ -781,7 +783,8 @@ curl --connect-to ::127.0.0.1: http://example.com/
 </pre>
 <p class="level1"><a class="emphasis" href="#--connect-to">--connect-to</a> can be used several times in a command line. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --connect-to example.com:443:example.net:8443 https://example.com
+curl --connect-to example.com:443:example.net:8443 &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--resolve">--resolve</a> and <a class="emphasis" href="#--header">--header</a>. </p>
 <p class="level0"><a name="-C"></a><a name="--continue-at"></a><span class="nroffip">-C, --continue-at &lt;offset&gt;</span> </p>
@@ -1021,7 +1024,8 @@ curl --dns-servers 10.0.0.1:53 https://example.com
 <p class="level1">This support is currently only implemented in the OpenSSL and GnuTLS backends. </p>
 <p class="level1">Providing <a class="emphasis" href="#--doh-cert-status">--doh-cert-status</a> multiple times has no extra effect. Disable it again with --no-doh-cert-status. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --doh-cert-status --doh-url https://doh.example https://example.com
+curl --doh-cert-status --doh-url https://doh.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 7.76.0. See also <a class="emphasis" href="#--doh-insecure">--doh-insecure</a>. </p>
 <p class="level0"><a name="--doh-insecure"></a><span class="nroffip">--doh-insecure</span> </p>
@@ -1030,7 +1034,8 @@ curl --doh-cert-status --doh-url https://doh.example https://example.com
 <p class="level1">This option is equivalent to <a class="emphasis" href="#--insecure">--insecure</a> but used for DoH (DNS-over-HTTPS) only. It does not affect the verification of an HTTPS proxy. </p>
 <p class="level1">Providing <a class="emphasis" href="#--doh-insecure">--doh-insecure</a> multiple times has no extra effect. Disable it again with --no-doh-insecure. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --doh-insecure --doh-url https://doh.example https://example.com
+curl --doh-insecure --doh-url https://doh.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 7.76.0. See also <a class="emphasis" href="#--doh-url">--doh-url</a>, <a class="emphasis" href="#--insecure">--insecure</a> and <a class="emphasis" href="#--proxy-insecure">--proxy-insecure</a>. </p>
 <p class="level0"><a name="--doh-url"></a><span class="nroffip">--doh-url &lt;URL&gt;</span> </p>
@@ -1042,7 +1047,8 @@ curl --doh-insecure --doh-url https://doh.example https://example.com
 <p class="level1">If <a class="emphasis" href="#--doh-url">--doh-url</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --doh-url https://doh.example https://example.com
-curl --doh-url https://doh.example --resolve doh.example:443:192.0.2.1 https://example.com
+curl --doh-url https://doh.example --resolve &bsol;
+&nbsp;   doh.example:443:192.0.2.1 https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--doh-insecure">--doh-insecure</a>. </p>
 <p class="level0"><a name="--dump-ca-embed"></a><span class="nroffip">--dump-ca-embed</span> </p>
@@ -1248,14 +1254,16 @@ curl -F &apos;=text message;encoder=quoted-printable&apos; &bsol;
 </pre>
 <p class="level1"><a class="emphasis" href="#--form">--form</a> can be used several times in a command line. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --form &quot;name=curl&quot; --form &quot;file=@loadthis&quot; https://example.com
+curl --form &quot;name=curl&quot; --form &quot;file=@loadthis&quot; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">This option is mutually exclusive with <a class="emphasis" href="#--data">--data</a>, <a class="emphasis" href="#--head">--head</a> and <a class="emphasis" href="#--upload-file">--upload-file</a>. See also <a class="emphasis" href="#--data">--data</a>, <a class="emphasis" href="#--form-string">--form-string</a> and <a class="emphasis" href="#--form-escape">--form-escape</a>. </p>
 <p class="level0"><a name="--form-escape"></a><span class="nroffip">--form-escape</span> </p>
 <p class="level1">(HTTP IMAP SMTP) Pass on names of multipart form fields and files using backslash-escaping instead of percent-encoding. </p>
 <p class="level1">If <a class="emphasis" href="#--form-escape">--form-escape</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --form-escape -F &#39;field&bsol;name=curl&#39; -F &#39;file=@load&quot;this&#39; https://example.com
+curl --form-escape -F &#39;field&bsol;name=curl&#39; -F &#39;file=@load&quot;this&#39; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 7.81.0. See also <a class="emphasis" href="#--form">--form</a>. </p>
 <p class="level0"><a name="--form-string"></a><span class="nroffip">--form-string &lt;name=string&gt;</span> </p>
@@ -1458,14 +1466,16 @@ curl --help -f
 <p class="level1">(SFTP SCP) Pass a string containing 32 hexadecimal digits. The string should be the 128 bit <span Class="bold">MD5</span> checksum of the remote host&apos;s public key, curl refuses the connection with the host unless the checksums match. </p>
 <p class="level1">If <a class="emphasis" href="#--hostpubmd5">--hostpubmd5</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --hostpubmd5 e5c1c49020640a5ab0f2034854c321a8 sftp://example.com/
+curl --hostpubmd5 e5c1c49020640a5ab0f2034854c321a8 &bsol;
+&nbsp;   sftp://example.com/
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--hostpubsha256">--hostpubsha256</a>. </p>
 <p class="level0"><a name="--hostpubsha256"></a><span class="nroffip">--hostpubsha256 &lt;sha256&gt;</span> </p>
 <p class="level1">(SFTP SCP) Pass a string containing a Base64-encoded SHA256 hash of the remote host&apos;s public key. curl refuses the connection with the host unless the hashes match. </p>
 <p class="level1">If <a class="emphasis" href="#--hostpubsha256">--hostpubsha256</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --hostpubsha256 NDVkMTQxMGQ1ODdmMjQ3MjczYjAyOTY5MmRkMjVmNDQ= sftp://example.com/
+curl --hostpubsha256 NDVkMTQxMGQ1ODdmMjQ3MjczYjAyOTY5MmRkMjVmNDQ=&bsol;
+&nbsp;    sftp://example.com/
 </pre>
 <p class="level1">Added in 7.80.0. See also <a class="emphasis" href="#--hostpubmd5">--hostpubmd5</a>. </p>
 <p class="level0"><a name="--hsts"></a><span class="nroffip">--hsts &lt;filename&gt;</span> </p>
@@ -1550,8 +1560,10 @@ curl --http3-only https://example.com
 <p class="level1">By default, the signed components are &quot;method&quot;, &quot;authority&quot;, &quot;path&quot;, and &quot;query&quot; (when a query string is present). Use <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a> to override the set of components included in the signature. </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
-curl --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
-curl --httpsig-algo hmac-sha256 --httpsig-key @secret.hex --httpsig-keyid &quot;shared&quot; https://example.com
+curl --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; &bsol;
+&nbsp;   https://example.com
+curl --httpsig-algo hmac-sha256 --httpsig-key @secret.hex &bsol;
+&nbsp;   --httpsig-keyid &quot;shared&quot; https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-key">--httpsig-key</a>, <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> and <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a>. </p>
 <p class="level0"><a name="--httpsig-headers"></a><span class="nroffip">--httpsig-headers &lt;components&gt;</span> </p>
@@ -1572,7 +1584,9 @@ curl --httpsig-algo ed25519 &bsol;
 <p class="level0"><span class="nroffip"></span> </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-headers">--httpsig-headers</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; --httpsig-headers &quot;method authority content-type:&quot; https://example.com
+curl --httpsig-algo ed25519 --httpsig-key @key.hex &bsol;
+&nbsp;   --httpsig-keyid &quot;my-key&quot; --httpsig-headers &quot;method &bsol;
+&nbsp;   authority content-type:&quot; https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a>, <a class="emphasis" href="#--httpsig-key">--httpsig-key</a> and <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a>. </p>
 <p class="level0"><a name="--httpsig-key"></a><span class="nroffip">--httpsig-key &lt;key/file&gt;</span> </p>
@@ -1590,8 +1604,10 @@ openssl pkey -in k.pem -text -noout | &bsol;
 <p class="level0"><span class="nroffip"></span> </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-key">--httpsig-key</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
-curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
-curl --httpsig-key 123a56fb72197633bc --httpsig-keyid &quot;my-key&quot; https://example.com
+curl --httpsig-algo ed25519 --httpsig-key @key.hex &bsol;
+&nbsp;   --httpsig-keyid &quot;my-key&quot; https://example.com
+curl --httpsig-key 123a56fb72197633bc --httpsig-keyid &quot;my-key&quot; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a> and <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a>. </p>
 <p class="level0"><a name="--httpsig-keyid"></a><span class="nroffip">--httpsig-keyid &lt;id&gt;</span> </p>
@@ -1600,7 +1616,8 @@ curl --httpsig-key 123a56fb72197633bc --httpsig-keyid &quot;my-key&quot; https:/
 <p class="level1">The identifier may only contain printable ASCII characters. </p>
 <p class="level1">If <a class="emphasis" href="#--httpsig-keyid">--httpsig-keyid</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid &quot;my-key&quot; https://example.com
+curl --httpsig-algo ed25519 --httpsig-key @key.hex &bsol;
+&nbsp;   --httpsig-keyid &quot;my-key&quot; https://example.com
 </pre>
 <p class="level1">Added in 8.22.0. See also <a class="emphasis" href="#--httpsig-algo">--httpsig-algo</a> and <a class="emphasis" href="#--httpsig-key">--httpsig-key</a>. </p>
 <p class="level0"><a name="--ignore-content-length"></a><span class="nroffip">--ignore-content-length</span> </p>
@@ -1662,7 +1679,8 @@ curl --ipfs-gateway http://localhost:8080 &bsol;
 <p class="level1">If you opt to go for a remote gateway you need to be aware that you completely trust the gateway. This might be fine in local gateways that you host yourself. With remote gateways there could potentially be malicious actors returning you data that does not match the request you made, inspect or even interfere with the request. You may not notice this when using curl. A mitigation could be to go for a &quot;trustless&quot; gateway. This means you locally verify the data. Consult the docs page on trusted vs trustless: <a href="https://docs.ipfs.tech/reference/http/gateway/&#35;trusted-vs-trustless">https://docs.ipfs.tech/reference/http/gateway/&#35;trusted-vs-trustless</a> </p>
 <p class="level1">If <a class="emphasis" href="#--ipfs-gateway">--ipfs-gateway</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T --ipfs-gateway https://example.com
+curl ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T &bsol;
+&nbsp;   --ipfs-gateway https://example.com
 </pre>
 <p class="level1">Added in 8.4.0. See also <a class="emphasis" href="#--help">--help</a> and <a class="emphasis" href="#--manual">--manual</a>. </p>
 <p class="level0"><a name="-4"></a><a name="--ipv4"></a><span class="nroffip">-4, --ipv4</span> </p>
@@ -1814,7 +1832,8 @@ curl -L https://example.com
 <p class="level1">Providing <a class="emphasis" href="#--location-trusted">--location-trusted</a> multiple times has no extra effect. Disable it again with --no-location-trusted. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --location-trusted -u user:password https://example.com
-curl --location-trusted -H &quot;Cookie: session=abc&quot; https://example.com
+curl --location-trusted -H &quot;Cookie: session=abc&quot; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--user">--user</a> and <a class="emphasis" href="#--follow">--follow</a>. </p>
 <p class="level0"><a name="--login-options"></a><span class="nroffip">--login-options &lt;options&gt;</span> </p>
@@ -1856,7 +1875,8 @@ curl --mail-rcpt user@example.net smtp://example.com
 <p class="level1">If all recipients trigger RCPT TO failures and this flag is specified, curl still aborts the SMTP conversation and returns the error received from to the last RCPT TO command. </p>
 <p class="level1">Providing <a class="emphasis" href="#--mail-rcpt-allowfails">--mail-rcpt-allowfails</a> multiple times has no extra effect. Disable it again with --no-mail-rcpt-allowfails. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --mail-rcpt-allowfails --mail-rcpt dest@example.com smtp://example.com
+curl --mail-rcpt-allowfails --mail-rcpt dest@example.com &bsol;
+&nbsp;   smtp://example.com
 </pre>
 <p class="level1">Added in 7.69.0. See also <a class="emphasis" href="#--mail-rcpt">--mail-rcpt</a>. </p>
 <p class="level0"><a name="-M"></a><a name="--manual"></a><span class="nroffip">-M, --manual</span> </p>
@@ -2133,7 +2153,8 @@ curl --output-dir &quot;tmp&quot; -o filename.html https://example.com
 <p class="level1">This option is global and does not need to be specified for each use of <a class="emphasis" href="#--next">--next</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--parallel">--parallel</a> multiple times has no extra effect. Disable it again with --no-parallel. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --parallel https://example.com -o file1 https://example.com -o file2
+curl --parallel https://example.com -o file1 https://example.com &bsol;
+&nbsp;   -o file2
 </pre>
 <p class="level1">Added in 7.66.0. See also <a class="emphasis" href="#--next">--next</a>, <a class="emphasis" href="#--verbose">--verbose</a>, <a class="emphasis" href="#--parallel-max">--parallel-max</a>, <a class="emphasis" href="#--parallel-immediate">--parallel-immediate</a> and <a class="emphasis" href="#--fail-early">--fail-early</a>. </p>
 <p class="level0"><a name="--parallel-immediate"></a><span class="nroffip">--parallel-immediate</span> </p>
@@ -2142,7 +2163,8 @@ curl --parallel https://example.com -o file1 https://example.com -o file2
 <p class="level1">This option is global and does not need to be specified for each use of <a class="emphasis" href="#--next">--next</a>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--parallel-immediate">--parallel-immediate</a> multiple times has no extra effect. Disable it again with --no-parallel-immediate. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --parallel-immediate -Z https://example.com -o file1 https://example.com -o file2
+curl --parallel-immediate -Z https://example.com -o file1 &bsol;
+&nbsp;   https://example.com -o file2
 </pre>
 <p class="level1">Added in 7.68.0. See also <a class="emphasis" href="#--parallel">--parallel</a> and <a class="emphasis" href="#--parallel-max">--parallel-max</a>. </p>
 <p class="level0"><a name="--parallel-max"></a><span class="nroffip">--parallel-max &lt;num&gt;</span> </p>
@@ -2161,7 +2183,8 @@ curl --parallel-max 100 -Z https://example.com ftp://example.com/
 <p class="level1">This option is global and does not need to be specified for each use of <a class="emphasis" href="#--next">--next</a>. </p>
 <p class="level1">If <a class="emphasis" href="#--parallel-max-host">--parallel-max-host</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --parallel-max-host 5 -Z https://example.com ftp://example.com/
+curl --parallel-max-host 5 -Z https://example.com &bsol;
+&nbsp;   ftp://example.com/
 </pre>
 <p class="level1">Added in 8.16.0. See also <a class="emphasis" href="#--parallel">--parallel</a> and <a class="emphasis" href="#--parallel-max">--parallel-max</a>. </p>
 <p class="level0"><a name="--pass"></a><span class="nroffip">--pass &lt;phrase&gt;</span> </p>
@@ -2190,7 +2213,8 @@ curl --path-as-is https://example.com/../../etc/passwd
 <p class="level1">If <a class="emphasis" href="#--pinnedpubkey">--pinnedpubkey</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --pinnedpubkey keyfile https://example.com
-curl --pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; https://example.com
+curl --pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--hostpubsha256">--hostpubsha256</a>. </p>
 <p class="level0"><a name="--post301"></a><span class="nroffip">--post301</span> </p>
@@ -2221,7 +2245,8 @@ curl --post303 --location -d &quot;data&quot; https://example.com
 <p class="level1">User and password that might be provided in the proxy string are URL decoded by curl. This allows you to pass in special characters such as @ by using %40 or pass in a colon with %3a. </p>
 <p class="level1">If <a class="emphasis" href="#--preproxy">--preproxy</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --preproxy socks5://proxy.example -x http://http.example https://example.com
+curl --preproxy socks5://proxy.example -x http://http.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--socks5">--socks5</a>. </p>
 <p class="level0"><a name="-"></a><a name="--progress-bar"></a><span class="nroffip">-&#35;, --progress-bar</span> </p>
@@ -2294,14 +2319,16 @@ curl --proxy http://proxy.example https://example.com
 <p class="level0"><a name="--proxy-anyauth"></a><span class="nroffip">--proxy-anyauth</span> </p>
 <p class="level1">Automatically pick a suitable authentication method when communicating with the given HTTP proxy. This might cause an extra request/response round-trip. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-anyauth --proxy-user user:passwd -x proxy https://example.com
+curl --proxy-anyauth --proxy-user user:passwd -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--proxy-basic">--proxy-basic</a> and <a class="emphasis" href="#--proxy-digest">--proxy-digest</a>. </p>
 <p class="level0"><a name="--proxy-basic"></a><span class="nroffip">--proxy-basic</span> </p>
 <p class="level1">Use HTTP Basic authentication when communicating with the given proxy. Use <a class="emphasis" href="#--basic">--basic</a> for enabling HTTP Basic with a remote host. Basic is the default authentication method curl uses with proxies. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-basic">--proxy-basic</a> multiple times has no extra effect. Disable it again with --no-proxy-basic. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-basic --proxy-user user:passwd -x proxy https://example.com
+curl --proxy-basic --proxy-user user:passwd -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--proxy-anyauth">--proxy-anyauth</a> and <a class="emphasis" href="#--proxy-digest">--proxy-digest</a>. </p>
 <p class="level0"><a name="--proxy-ca-native"></a><span class="nroffip">--proxy-ca-native</span> </p>
@@ -2319,7 +2346,8 @@ curl --proxy-ca-native https://example.com
 <p class="level1">Equivalent to <a class="emphasis" href="#--cacert">--cacert</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-cacert">--proxy-cacert</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-cacert CA-file.txt -x https://proxy.example https://example.com
+curl --proxy-cacert CA-file.txt -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-capath">--proxy-capath</a>, <a class="emphasis" href="#--cacert">--cacert</a>, <a class="emphasis" href="#--capath">--capath</a>, <a class="emphasis" href="#--dump-ca-embed">--dump-ca-embed</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-capath"></a><span class="nroffip">--proxy-capath &lt;dir&gt;</span> </p>
@@ -2328,7 +2356,8 @@ curl --proxy-cacert CA-file.txt -x https://proxy.example https://example.com
 <p class="level1">If this option is set, the default capath value is ignored. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-capath">--proxy-capath</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-capath /local/directory -x https://proxy.example https://example.com
+curl --proxy-capath /local/directory -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-cacert">--proxy-cacert</a>, <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--capath">--capath</a> and <a class="emphasis" href="#--dump-ca-embed">--dump-ca-embed</a>. </p>
 <p class="level0"><a name="--proxy-cert"></a><span class="nroffip">--proxy-cert &lt;cert[:passwd]&gt;</span> </p>
@@ -2336,7 +2365,8 @@ curl --proxy-capath /local/directory -x https://proxy.example https://example.co
 <p class="level1">This option is the equivalent to <a class="emphasis" href="#--cert">--cert</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-cert">--proxy-cert</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-cert file -x https://proxy.example https://example.com
+curl --proxy-cert file -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--proxy-key">--proxy-key</a> and <a class="emphasis" href="#--proxy-cert-type">--proxy-cert-type</a>. </p>
 <p class="level0"><a name="--proxy-cert-type"></a><span class="nroffip">--proxy-cert-type &lt;type&gt;</span> </p>
@@ -2345,7 +2375,8 @@ curl --proxy-cert file -x https://proxy.example https://example.com
 <p class="level1">Equivalent to <a class="emphasis" href="#--cert-type">--cert-type</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-cert-type">--proxy-cert-type</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-cert-type PEM --proxy-cert file -x https://proxy.example https://example.com
+curl --proxy-cert-type PEM --proxy-cert file -x &bsol;
+&nbsp;   https://proxy.example https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-cert">--proxy-cert</a> and <a class="emphasis" href="#--proxy-key">--proxy-key</a>. </p>
 <p class="level0"><a name="--proxy-ciphers"></a><span class="nroffip">--proxy-ciphers &lt;list&gt;</span> </p>
@@ -2354,7 +2385,9 @@ curl --proxy-cert-type PEM --proxy-cert file -x https://proxy.example https://ex
 <p class="level1"><a href="https://curl.se/docs/ssl-ciphers.html">https://curl.se/docs/ssl-ciphers.html</a> </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-ciphers">--proxy-ciphers</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256 -x https://proxy.example https://example.com
+curl --proxy-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:&bsol;
+&nbsp;   ECDHE-RSA-AES128-GCM-SHA256 -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-tls13-ciphers">--proxy-tls13-ciphers</a>, <a class="emphasis" href="#--ciphers">--ciphers</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-crlfile"></a><span class="nroffip">--proxy-crlfile &lt;file&gt;</span> </p>
@@ -2362,14 +2395,16 @@ curl --proxy-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256 -
 <p class="level1">Equivalent to <a class="emphasis" href="#--crlfile">--crlfile</a> but only used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-crlfile">--proxy-crlfile</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-crlfile rejects.txt -x https://proxy.example https://example.com
+curl --proxy-crlfile rejects.txt -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--crlfile">--crlfile</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-digest"></a><span class="nroffip">--proxy-digest</span> </p>
 <p class="level1">Use HTTP Digest authentication when communicating with the given proxy. Use <a class="emphasis" href="#--digest">--digest</a> for enabling HTTP Digest with a remote host. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-digest">--proxy-digest</a> multiple times has no extra effect. Disable it again with --no-proxy-digest. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-digest --proxy-user user:passwd -x proxy https://example.com
+curl --proxy-digest --proxy-user user:passwd -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--proxy-anyauth">--proxy-anyauth</a> and <a class="emphasis" href="#--proxy-basic">--proxy-basic</a>. </p>
 <p class="level0"><a name="--proxy-header"></a><span class="nroffip">--proxy-header &lt;header/@file&gt;</span> </p>
@@ -2380,8 +2415,10 @@ curl --proxy-digest --proxy-user user:passwd -x proxy https://example.com
 <p class="level1">This option can be used multiple times to add/replace/remove multiple headers. </p>
 <p class="level1"><a class="emphasis" href="#--proxy-header">--proxy-header</a> can be used several times in a command line. </p>
 <p class="level1">Examples: </p><pre class="level1">
-curl --proxy-header &quot;X-First-Name: Joe&quot; -x http://proxy https://example.com
-curl --proxy-header &quot;User-Agent: surprise&quot; -x http://proxy https://example.com
+curl --proxy-header &quot;X-First-Name: Joe&quot; -x http://proxy &bsol;
+&nbsp;   https://example.com
+curl --proxy-header &quot;User-Agent: surprise&quot; -x http://proxy &bsol;
+&nbsp;   https://example.com
 curl --proxy-header &quot;Host:&quot; -x http://proxy https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--header">--header</a>. </p>
@@ -2411,14 +2448,16 @@ curl --proxy-http3 -x proxy https://example.com
 <p class="level1"><span Class="bold">WARNING</span>: using this option makes the transfer to the proxy insecure. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-insecure">--proxy-insecure</a> multiple times has no extra effect. Disable it again with --no-proxy-insecure. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-insecure -x https://proxy.example https://example.com
+curl --proxy-insecure -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--insecure">--insecure</a>. </p>
 <p class="level0"><a name="--proxy-key"></a><span class="nroffip">--proxy-key &lt;key&gt;</span> </p>
 <p class="level1">Specify the filename for your private key when using client certificates with your HTTPS proxy. This option is the equivalent to <a class="emphasis" href="#--key">--key</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-key">--proxy-key</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-key here -x https://proxy.example https://example.com
+curl --proxy-key here -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-key-type">--proxy-key-type</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-key-type"></a><span class="nroffip">--proxy-key-type &lt;type&gt;</span> </p>
@@ -2426,14 +2465,16 @@ curl --proxy-key here -x https://proxy.example https://example.com
 <p class="level1">Equivalent to <a class="emphasis" href="#--key-type">--key-type</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-key-type">--proxy-key-type</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-key-type DER --proxy-key here -x https://proxy.example https://example.com
+curl --proxy-key-type DER --proxy-key here -x &bsol;
+&nbsp;   https://proxy.example https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-key">--proxy-key</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-negotiate"></a><span class="nroffip">--proxy-negotiate</span> </p>
 <p class="level1">Use HTTP Negotiate (SPNEGO) authentication when communicating with the given proxy. Use <a class="emphasis" href="#--negotiate">--negotiate</a> for enabling HTTP Negotiate (SPNEGO) with a remote host. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-negotiate">--proxy-negotiate</a> multiple times has no extra effect. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-negotiate --proxy-user user:passwd -x proxy https://example.com
+curl --proxy-negotiate --proxy-user user:passwd -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-anyauth">--proxy-anyauth</a>, <a class="emphasis" href="#--proxy-basic">--proxy-basic</a> and <a class="emphasis" href="#--proxy-service-name">--proxy-service-name</a>. </p>
 <p class="level0"><a name="--proxy-ntlm"></a><span class="nroffip">--proxy-ntlm</span> </p>
@@ -2441,7 +2482,8 @@ curl --proxy-negotiate --proxy-user user:passwd -x proxy https://example.com
 <p class="level1">Use HTTP NTLM authentication when communicating with the given proxy. Use <a class="emphasis" href="#--ntlm">--ntlm</a> for enabling NTLM with a remote host. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-ntlm">--proxy-ntlm</a> multiple times has no extra effect. Disable it again with --no-proxy-ntlm. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-ntlm --proxy-user user:passwd -x http://proxy https://example.com
+curl --proxy-ntlm --proxy-user user:passwd -x http://proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-negotiate">--proxy-negotiate</a>, <a class="emphasis" href="#--proxy-anyauth">--proxy-anyauth</a> and <a class="emphasis" href="#--proxy-user">--proxy-user</a>. </p>
 <p class="level0"><a name="--proxy-pass"></a><span class="nroffip">--proxy-pass &lt;phrase&gt;</span> </p>
@@ -2449,7 +2491,8 @@ curl --proxy-ntlm --proxy-user user:passwd -x http://proxy https://example.com
 <p class="level1">Equivalent to <a class="emphasis" href="#--pass">--pass</a> but used in HTTPS proxy context. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-pass">--proxy-pass</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-pass secret --proxy-key here -x https://proxy.example https://example.com
+curl --proxy-pass secret --proxy-key here -x &bsol;
+&nbsp;   https://proxy.example https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--proxy-key">--proxy-key</a>. </p>
 <p class="level0"><a name="--proxy-pinnedpubkey"></a><span class="nroffip">--proxy-pinnedpubkey &lt;hashes&gt;</span> </p>
@@ -2459,14 +2502,16 @@ curl --proxy-pass secret --proxy-key here -x https://proxy.example https://examp
 <p class="level1">If <a class="emphasis" href="#--proxy-pinnedpubkey">--proxy-pinnedpubkey</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --proxy-pinnedpubkey keyfile https://example.com
-curl --proxy-pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; https://example.com
+curl --proxy-pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--pinnedpubkey">--pinnedpubkey</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-service-name"></a><span class="nroffip">--proxy-service-name &lt;name&gt;</span> </p>
 <p class="level1">Set the service name for SPNEGO when doing proxy authentication. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-service-name">--proxy-service-name</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-service-name &quot;shrubbery&quot; -x proxy https://example.com
+curl --proxy-service-name &quot;shrubbery&quot; -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--service-name">--service-name</a>, <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--proxy-negotiate">--proxy-negotiate</a>. </p>
 <p class="level0"><a name="--proxy-ssl-allow-beast"></a><span class="nroffip">--proxy-ssl-allow-beast</span> </p>
@@ -2476,7 +2521,8 @@ curl --proxy-service-name &quot;shrubbery&quot; -x proxy https://example.com
 <p class="level1">Equivalent to <a class="emphasis" href="#--ssl-allow-beast">--ssl-allow-beast</a> but used in HTTPS proxy context. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-ssl-allow-beast">--proxy-ssl-allow-beast</a> multiple times has no extra effect. Disable it again with --no-proxy-ssl-allow-beast. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-ssl-allow-beast -x https://proxy.example https://example.com
+curl --proxy-ssl-allow-beast -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--ssl-allow-beast">--ssl-allow-beast</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-ssl-auto-client-cert"></a><span class="nroffip">--proxy-ssl-auto-client-cert</span> </p>
@@ -2484,7 +2530,8 @@ curl --proxy-ssl-allow-beast -x https://proxy.example https://example.com
 <p class="level1">This is only supported by Schannel. </p>
 <p class="level1">Providing <a class="emphasis" href="#--proxy-ssl-auto-client-cert">--proxy-ssl-auto-client-cert</a> multiple times has no extra effect. Disable it again with --no-proxy-ssl-auto-client-cert. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-ssl-auto-client-cert -x https://proxy.example https://example.com
+curl --proxy-ssl-auto-client-cert -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 7.77.0. See also <a class="emphasis" href="#--ssl-auto-client-cert">--ssl-auto-client-cert</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-tls13-ciphers"></a><span class="nroffip">--proxy-tls13-ciphers &lt;list&gt;</span> </p>
@@ -2495,28 +2542,32 @@ curl --proxy-ssl-auto-client-cert -x https://proxy.example https://example.com
 <p class="level1">Before curl 8.10.0 with mbedTLS or wolfSSL, TLS 1.3 cipher suites were set by using the <a class="emphasis" href="#--proxy-ciphers">--proxy-ciphers</a> option. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tls13-ciphers">--proxy-tls13-ciphers</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-tls13-ciphers TLS_AES_128_GCM_SHA256 -x proxy https://example.com
+curl --proxy-tls13-ciphers TLS_AES_128_GCM_SHA256 -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy-ciphers">--proxy-ciphers</a>, <a class="emphasis" href="#--tls13-ciphers">--tls13-ciphers</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-tlsauthtype"></a><span class="nroffip">--proxy-tlsauthtype &lt;type&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlsauthtype">--proxy-tlsauthtype</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-tlsauthtype SRP -x https://proxy.example https://example.com
+curl --proxy-tlsauthtype SRP -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a>, <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a> and <a class="emphasis" href="#--proxy-tlspassword">--proxy-tlspassword</a>. </p>
 <p class="level0"><a name="--proxy-tlspassword"></a><span class="nroffip">--proxy-tlspassword &lt;string&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlspassword">--proxy-tlspassword</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-tlspassword passwd -x https://proxy.example https://example.com
+curl --proxy-tlspassword passwd -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a>. </p>
 <p class="level0"><a name="--proxy-tlsuser"></a><span class="nroffip">--proxy-tlsuser &lt;name&gt;</span> </p>
 <p class="level1">Deprecated option. This has no functionality since 8.22.0. </p>
 <p class="level1">If <a class="emphasis" href="#--proxy-tlsuser">--proxy-tlsuser</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --proxy-tlsuser smith -x https://proxy.example https://example.com
+curl --proxy-tlsuser smith -x https://proxy.example &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--proxy">--proxy</a> and <a class="emphasis" href="#--proxy-tlspassword">--proxy-tlspassword</a>. </p>
 <p class="level0"><a name="--proxy-tlsv1"></a><span class="nroffip">--proxy-tlsv1</span> </p>
@@ -2694,7 +2745,8 @@ curl -O https://example.com/filename -O https://example.com/file2
 <p class="level1">Change the default action for all given URLs to be dealt with as if <a class="emphasis" href="#--remote-name">--remote-name</a> were used for each one. If you want to disable that for a specific URL after <a class="emphasis" href="#--remote-name-all">--remote-name-all</a> has been used, you must use &quot;-o -&quot; or <span Class="emphasis">--no-remote-name</span>. </p>
 <p class="level1">Providing <a class="emphasis" href="#--remote-name-all">--remote-name-all</a> multiple times has no extra effect. Disable it again with --no-remote-name-all. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --remote-name-all ftp://example.com/file1 ftp://example.com/file2
+curl --remote-name-all ftp://example.com/file1 &bsol;
+&nbsp;   ftp://example.com/file2
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--remote-name">--remote-name</a>. </p>
 <p class="level0"><a name="-R"></a><a name="--remote-time"></a><span class="nroffip">-R, --remote-time</span> </p>
@@ -2759,7 +2811,8 @@ curl --request-target &quot;*&quot; -X OPTIONS https://example.com
 <p class="level1"><a class="emphasis" href="#--resolve">--resolve</a> can be used several times in a command line. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --resolve example.com:443:127.0.0.1 https://example.com
-curl --resolve example.com:443:[2001:db8::252f:efd6] https://example.com
+curl --resolve example.com:443:[2001:db8::252f:efd6] &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--connect-to">--connect-to</a> and <a class="emphasis" href="#--alt-svc">--alt-svc</a>. </p>
 <p class="level0"><a name="--retry"></a><span class="nroffip">--retry &lt;num&gt;</span> </p>
@@ -2931,14 +2984,16 @@ curl --socks5-gssapi --socks5 hostname:4096 https://example.com
 <p class="level1">(GSS/kerberos) During GSS-API negotiation, a protection mode is negotiated. It should be protected, but the NEC reference implementation does not. The option <a class="emphasis" href="#--socks5-gssapi-nec">--socks5-gssapi-nec</a> allows the unprotected exchange of the protection mode negotiation. </p>
 <p class="level1">Providing <a class="emphasis" href="#--socks5-gssapi-nec">--socks5-gssapi-nec</a> multiple times has no extra effect. Disable it again with --no-socks5-gssapi-nec. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --socks5-gssapi-nec --socks5 hostname:4096 https://example.com
+curl --socks5-gssapi-nec --socks5 hostname:4096 &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--socks5">--socks5</a>. </p>
 <p class="level0"><a name="--socks5-gssapi-service"></a><span class="nroffip">--socks5-gssapi-service &lt;name&gt;</span> </p>
 <p class="level1">Set the service name for a socks server. Default is <span Class="bold">rcmd/server-fqdn</span>. </p>
 <p class="level1">If <a class="emphasis" href="#--socks5-gssapi-service">--socks5-gssapi-service</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --socks5-gssapi-service sockd --socks5 hostname:4096 https://example.com
+curl --socks5-gssapi-service sockd --socks5 hostname:4096 &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--socks5">--socks5</a>. </p>
 <p class="level0"><a name="--socks5-hostname"></a><span class="nroffip">--socks5-hostname &lt;host[:port]&gt;</span> </p>
@@ -3068,7 +3123,8 @@ curl --styled-output -I https://example.com
 <p class="level1">When <a class="emphasis" href="#--proxytunnel">--proxytunnel</a> is used and a CONNECT request is made, do not output proxy CONNECT response headers. This option is meant to be used with <a class="emphasis" href="#--dump-header">--dump-header</a> or <a class="emphasis" href="#--show-headers">--show-headers</a> which are used to show protocol headers in the output. It has no effect on debug options such as <a class="emphasis" href="#--verbose">--verbose</a> or <a class="emphasis" href="#--trace">--trace</a>, or any statistics. </p>
 <p class="level1">Providing <a class="emphasis" href="#--suppress-connect-headers">--suppress-connect-headers</a> multiple times has no extra effect. Disable it again with --no-suppress-connect-headers. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --suppress-connect-headers --show-headers -x proxy https://example.com
+curl --suppress-connect-headers --show-headers -x proxy &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--dump-header">--dump-header</a>, <a class="emphasis" href="#--show-headers">--show-headers</a> and <a class="emphasis" href="#--proxytunnel">--proxytunnel</a>. </p>
 <p class="level0"><a name="--tcp-fastopen"></a><span class="nroffip">--tcp-fastopen</span> </p>
@@ -3319,7 +3375,8 @@ curl -T file -T file2 https://example.com https://example.com
 <p class="level1">(IMAP) Specify additional behavior to apply to uploaded files. Flags are specified as either a single flag value or a comma-separated list of flag values. These values are case-sensitive and may be negated by prepending them with a &apos;-&apos; character. Currently the following flag values are accepted: answered, deleted, draft, flagged, and seen. The currently accepted flag values are used to set flags on IMAP uploads. </p>
 <p class="level1">If <a class="emphasis" href="#--upload-flags">--upload-flags</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --upload-flags flagged,-seen --upload-file local/dir/file https://example.com
+curl --upload-flags flagged,-seen --upload-file local/dir/file &bsol;
+&nbsp;   https://example.com
 </pre>
 <p class="level1">Added in 8.13.0. See also <a class="emphasis" href="#--upload-file">--upload-file</a>. </p>
 <p class="level0"><a name="--url"></a><span class="nroffip">--url &lt;url/file&gt;</span> </p>
@@ -3427,7 +3484,8 @@ curl --expand-url https://example.com/{{var:64dec}}
 <p class="level0"><span class="nroffip"></span> </p>
 <p class="level1"><a class="emphasis" href="#--variable">--variable</a> can be used several times in a command line. </p>
 <p class="level1">Example: </p><pre class="level1">
-curl --variable name=smith --expand-url &quot;https://example.com/{{name}}&quot;
+curl --variable name=smith --expand-url &quot;https:&bsol;
+&nbsp;   //example.com/{{name}}&quot;
 </pre>
 <p class="level1">Added in 8.3.0. See also <a class="emphasis" href="#--config">--config</a>. </p>
 <p class="level0"><a name="-v"></a><a name="--verbose"></a><span class="nroffip">-v, --verbose</span> </p>

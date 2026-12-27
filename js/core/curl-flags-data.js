@@ -167,7 +167,7 @@
       "# This file contains two headers.\nX-header-1: this is a header\n \n# The following header is folded.\nX-header-2: this is\n another header",
       "curl -F '=(;type=multipart/alternative' \\\n     -F '=plain text message' \\\n     -F '= <body>HTML message</body>;type=text/html' \\\n     -F '=)' -F '=@textfile.txt' ... smtp://example.com",
       "curl -F '=text message;encoder=quoted-printable' \\\n     -F '=@localfile;encoder=base64' ... smtp://example.com",
-      "curl --form \"name=curl\" --form \"file=@loadthis\" https://example.com"
+      "curl --form \"name=curl\" --form \"file=@loadthis\" \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -1019,7 +1019,7 @@
     "description": "Provide a custom address for a specific host and port pair. Using this, you can make the curl requests(s) use a specified address and prevent the otherwise normally resolved address to be used. Consider it a sort of /etc/hosts alternative provided on the command line. The port number should be the number used for the specific protocol the host is used for. It means you need several entries if you want to provide addresses for the same host but different ports.\n\nThe specified hostname should be provided in its ASCII version, not using IDN (the Unicode versions). IDN names need to be converted to punycode first.\n\nBy specifying \"*\" as host you can tell curl to resolve any host and specific port pair to the specified address. Wildcard is resolved last so any --resolve with a specific host and port is used first.\n\nThe provided address set by this option is used even if --ipv4 or --ipv6 is set to make curl use another IP version.\n\nBy prefixing the host with a '+' you can make the entry time out after curl's default timeout (1 minute). Note that this only makes sense for long running parallel transfers with a lot of files. In such cases, if this option is used curl tries to resolve the host as it normally would once the timeout has expired.\n\nProvide IPv6 addresses within [brackets].\n\nTo redirect connects from a specific hostname or any hostname, independently of port number, consider the --connect-to option.\n\nSupport for resolving with wildcard was added in 7.64.0.\n\nSupport for the '+' prefix was added in 7.75.0.\n\nSupport for specifying the host component as an IPv6 address was added in 8.13.0.\n\n--resolve can be used several times in a command line.\n\nExamples:\n\nSee also --connect-to and --alt-svc.",
     "choices": [],
     "examples": [
-      "curl --resolve example.com:443:127.0.0.1 https://example.com\ncurl --resolve example.com:443:[2001:db8::252f:efd6] https://example.com"
+      "curl --resolve example.com:443:127.0.0.1 https://example.com\ncurl --resolve example.com:443:[2001:db8::252f:efd6] \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -1417,7 +1417,7 @@
     "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nThe key identifier to include in the \"Signature-Input\" header when using HTTP Message Signatures. This value appears as the \"keyid\" parameter and allows the server to look up the correct verification key.\n\nThe identifier may only contain printable ASCII characters.\n\nIf --httpsig-keyid is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.22.0. See also --httpsig-algo and --httpsig-key.",
     "choices": [],
     "examples": [
-      "curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid \"my-key\" https://example.com"
+      "curl --httpsig-algo ed25519 --httpsig-key @key.hex \\\n    --httpsig-keyid \"my-key\" https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [
@@ -1524,7 +1524,7 @@
     "description": "(HTTP) Instruct curl to follow HTTP redirects like --location, but permit curl to send credentials and other secrets along to other hosts than the initial one.\n\nThis may or may not introduce a security breach if the site redirects you to a site to which you send this sensitive data to. Another host means that one or more of hostname, protocol scheme or port number changed.\n\nThis option also allows curl to pass long cookies set explicitly with --header.\n\nProviding --location-trusted multiple times has no extra effect. Disable it again with --no-location-trusted.\n\nExamples:\n\nSee also --user and --follow.",
     "choices": [],
     "examples": [
-      "curl --location-trusted -u user:password https://example.com\ncurl --location-trusted -H \"Cookie: session=abc\" https://example.com"
+      "curl --location-trusted -u user:password https://example.com\ncurl --location-trusted -H \"Cookie: session=abc\" \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -1918,7 +1918,7 @@
       "curl --expand-url https://example.com/{{path:url}}",
       "curl --expand-url https://example.com/{{var:b64}}",
       "curl --expand-url https://example.com/{{var:64dec}}",
-      "curl --variable name=smith --expand-url \"https://example.com/{{name}}\""
+      "curl --variable name=smith --expand-url \"https:\\\n    //example.com/{{name}}\""
     ],
     "addedIn": "8.3.0.",
     "seeAlso": [
@@ -2478,7 +2478,7 @@
     "description": "(TLS) Specify which cipher suites to use in the connection if it negotiates TLS 1.2 (1.1, 1.0). The list of ciphers suites must specify valid ciphers. Read up on cipher suite details on this URL:\n\nhttps://curl.se/docs/ssl-ciphers.html\n\nIf --ciphers is provided several times, the last set value is used.\n\nExample:\n\nSee also --tls13-ciphers, --proxy-ciphers and --curves.",
     "choices": [],
     "examples": [
-      "curl --ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256 https://example.com"
+      "curl --ciphers ECDHE-ECDSA-AES128-GCM-SHA256:\\\n    ECDHE-RSA-AES128-GCM-SHA256 https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -2502,7 +2502,7 @@
     "examples": [
       "curl --connect-to example.com::127.0.0.1: https://example.com/",
       "curl --connect-to ::127.0.0.1: http://example.com/",
-      "curl --connect-to example.com:443:example.net:8443 https://example.com"
+      "curl --connect-to example.com:443:example.net:8443 \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -2564,7 +2564,7 @@
     "description": "(DNS) Same as --cert-status but used for DoH (DNS-over-HTTPS).\n\nVerify the status of the DoH servers' certificate by using the Certificate Status Request (aka. OCSP stapling) TLS extension.\n\nIf this option is enabled and the DoH server sends an invalid (e.g. expired) response, if the response suggests that the server certificate has been revoked, or no response at all is received, the verification fails.\n\nThis support is currently only implemented in the OpenSSL and GnuTLS backends.\n\nProviding --doh-cert-status multiple times has no extra effect. Disable it again with --no-doh-cert-status.\n\nExample:\n\nAdded in 7.76.0. See also --doh-insecure.",
     "choices": [],
     "examples": [
-      "curl --doh-cert-status --doh-url https://doh.example https://example.com"
+      "curl --doh-cert-status --doh-url https://doh.example \\\n    https://example.com"
     ],
     "addedIn": "7.76.0.",
     "seeAlso": [
@@ -2584,7 +2584,7 @@
     "description": "(DNS) By default, every connection curl makes to a DoH server is verified to be secure before the transfer takes place. This option tells curl to skip the verification step and proceed without checking.\n\nWARNING: using this option makes the DoH transfer and name resolution insecure.\n\nThis option is equivalent to --insecure but used for DoH (DNS-over-HTTPS) only. It does not affect the verification of an HTTPS proxy.\n\nProviding --doh-insecure multiple times has no extra effect. Disable it again with --no-doh-insecure.\n\nExample:\n\nAdded in 7.76.0. See also --doh-url, --insecure and --proxy-insecure.",
     "choices": [],
     "examples": [
-      "curl --doh-insecure --doh-url https://doh.example https://example.com"
+      "curl --doh-insecure --doh-url https://doh.example \\\n    https://example.com"
     ],
     "addedIn": "7.76.0.",
     "seeAlso": [
@@ -2606,7 +2606,7 @@
     "description": "(DNS) Specify which DNS-over-HTTPS (DoH) server to use to resolve hostnames, instead of using the default name resolver mechanism. The URL must be HTTPS.\n\nSome SSL options that you set for your transfer also apply to DoH since the name lookups take place over SSL. The certificate verification settings are not inherited but are controlled separately via --doh-insecure and --doh-cert-status.\n\nDoH does not use the proxy options that you set for your transfer, such as --proxy, --noproxy and --proxy-cacert. It does use a proxy set with the \"HTTPS_PROXY\" or \"ALL_PROXY\" environment variable, unless \"NO_PROXY\" matches the DoH server.\n\nBy default, DoH is bypassed when initially looking up DNS records of the DoH server. You can specify the IP address(es) of the DoH server with --resolve to avoid this.\n\nThis option is unset if an empty string \"\" is used as the URL. (Added in 7.85.0)\n\nIf --doh-url is provided several times, the last set value is used.\n\nExamples:\n\nSee also --doh-insecure.",
     "choices": [],
     "examples": [
-      "curl --doh-url https://doh.example https://example.com\ncurl --doh-url https://doh.example --resolve doh.example:443:192.0.2.1 https://example.com"
+      "curl --doh-url https://doh.example https://example.com\ncurl --doh-url https://doh.example --resolve \\\n    doh.example:443:192.0.2.1 https://example.com"
     ],
     "addedIn": "7.85.0",
     "seeAlso": [
@@ -2871,7 +2871,7 @@
     "choices": [],
     "examples": [
       "curl --ipfs-gateway http://localhost:8080 \\\n   ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T",
-      "curl ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T --ipfs-gateway https://example.com"
+      "curl ipfs://QmbGtJg23skhvFmu9mJiePVByhfzu5rwo74MEkVDYAmF5T \\\n    --ipfs-gateway https://example.com"
     ],
     "addedIn": "8.4.0.",
     "seeAlso": [
@@ -3093,7 +3093,7 @@
     "description": "(TLS) Use the specified public key file (or hashes) to verify the peer. This can be a path to a file which contains a single public key in PEM or DER format, or any number of base64 encoded sha256 hashes preceded by 'sha256//' and separated by ';'.\n\nWhen negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. A public key is extracted from this certificate and if it does not exactly match the public key provided to this option, curl aborts the connection before sending or receiving any data.\n\nThis option is independent of option --insecure. If you use both options together then the peer is still verified by public key.\n\nPEM/DER support:\n\nOpenSSL and GnuTLS, wolfSSL, mbedTLS, Schannel\n\nsha256 support:\n\nOpenSSL, GnuTLS and wolfSSL, mbedTLS, Schannel\n\nOther SSL backends not supported.\n\nIf --pinnedpubkey is provided several times, the last set value is used.\n\nExamples:\n\nSee also --hostpubsha256.",
     "choices": [],
     "examples": [
-      "curl --pinnedpubkey keyfile https://example.com\ncurl --pinnedpubkey 'sha256//ce118b51897f4452dc' https://example.com"
+      "curl --pinnedpubkey keyfile https://example.com\ncurl --pinnedpubkey 'sha256//ce118b51897f4452dc' \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3137,7 +3137,7 @@
     "description": "Use the specified certificate file to verify the HTTPS proxy. The file may contain multiple CA certificates. The certificate(s) must be in PEM format.\n\nThis allows you to use a different trust for the proxy compared to the remote server connected to via the proxy.\n\nEquivalent to --cacert but used in HTTPS proxy context.\n\nIf --proxy-cacert is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-capath, --cacert, --capath, --dump-ca-embed and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-cacert CA-file.txt -x https://proxy.example https://example.com"
+      "curl --proxy-cacert CA-file.txt -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3161,7 +3161,7 @@
     "description": "Same as --capath but used in HTTPS proxy context.\n\nUse the specified certificate directory to verify the proxy. Multiple paths can be provided by separating them with colon (\":\") (e.g. \"path1:path2:path3\"). The certificates must be in PEM format, and if curl is built against OpenSSL, the directory must have been processed using the c_rehash utility supplied with OpenSSL. Using --proxy-capath can allow OpenSSL-powered curl to make SSL-connections much more efficiently than using --proxy-cacert if the --proxy-cacert file contains many CA certificates.\n\nIf this option is set, the default capath value is ignored.\n\nIf --proxy-capath is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-cacert, --proxy, --capath and --dump-ca-embed.",
     "choices": [],
     "examples": [
-      "curl --proxy-capath /local/directory -x https://proxy.example https://example.com"
+      "curl --proxy-capath /local/directory -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3184,7 +3184,7 @@
     "description": "Use the specified client certificate file when communicating with an HTTPS proxy. The certificate must be PEM format. If the optional password is not specified, it is queried for on the terminal. Use --proxy-key to provide the private key.\n\nThis option is the equivalent to --cert but used in HTTPS proxy context.\n\nIf --proxy-cert is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy, --proxy-key and --proxy-cert-type.",
     "choices": [],
     "examples": [
-      "curl --proxy-cert file -x https://proxy.example https://example.com"
+      "curl --proxy-cert file -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3206,7 +3206,7 @@
     "description": "Set type of the provided client certificate when using HTTPS proxy. PEM, DER, ENG, PROV and P12 are recognized types.\n\nThe default type depends on the TLS backend and is usually PEM. For Schannel it is P12. If --proxy-cert is a pkcs11: URI then ENG or PROV is the default type (depending on OpenSSL version).\n\nEquivalent to --cert-type but used in HTTPS proxy context.\n\nIf --proxy-cert-type is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-cert and --proxy-key.",
     "choices": [],
     "examples": [
-      "curl --proxy-cert-type PEM --proxy-cert file -x https://proxy.example https://example.com"
+      "curl --proxy-cert-type PEM --proxy-cert file -x \\\n    https://proxy.example https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3227,7 +3227,7 @@
     "description": "(TLS) Same as --ciphers but used in HTTPS proxy context.\n\nSpecify which cipher suites to use in the connection to your HTTPS proxy when it negotiates TLS 1.2 (1.1, 1.0). The list of ciphers suites must specify valid ciphers. Read up on cipher suite details on this URL:\n\nhttps://curl.se/docs/ssl-ciphers.html\n\nIf --proxy-ciphers is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-tls13-ciphers, --ciphers and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256 -x https://proxy.example https://example.com"
+      "curl --proxy-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:\\\n    ECDHE-RSA-AES128-GCM-SHA256 -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3249,7 +3249,7 @@
     "description": "Provide filename for a PEM formatted file with a Certificate Revocation List that specifies peer certificates that are considered revoked when communicating with an HTTPS proxy.\n\nEquivalent to --crlfile but only used in HTTPS proxy context.\n\nIf --proxy-crlfile is provided several times, the last set value is used.\n\nExample:\n\nSee also --crlfile and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-crlfile rejects.txt -x https://proxy.example https://example.com"
+      "curl --proxy-crlfile rejects.txt -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3270,7 +3270,7 @@
     "description": "Same as --insecure but used in HTTPS proxy context.\n\nEvery secure connection curl makes is verified to be secure before the transfer takes place. This option makes curl skip the verification step with a proxy and proceed without checking.\n\nWhen this option is not used for a proxy using HTTPS, curl verifies the proxy's TLS certificate before it continues: that the certificate contains the right name which matches the hostname and that the certificate has been signed by a CA certificate present in the cert store. See this online resource for further details: https://curl.se/docs/sslcerts.html\n\nWARNING: using this option makes the transfer to the proxy insecure.\n\nProviding --proxy-insecure multiple times has no extra effect. Disable it again with --no-proxy-insecure.\n\nExample:\n\nSee also --proxy and --insecure.",
     "choices": [],
     "examples": [
-      "curl --proxy-insecure -x https://proxy.example https://example.com"
+      "curl --proxy-insecure -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3291,7 +3291,7 @@
     "description": "Specify the filename for your private key when using client certificates with your HTTPS proxy. This option is the equivalent to --key but used in HTTPS proxy context.\n\nIf --proxy-key is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-key-type and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-key here -x https://proxy.example https://example.com"
+      "curl --proxy-key here -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3312,7 +3312,7 @@
     "description": "Specify the private key file type your --proxy-key provided private key uses. DER, PEM, and ENG are supported. If not specified, PEM is assumed.\n\nEquivalent to --key-type but used in HTTPS proxy context.\n\nIf --proxy-key-type is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-key and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-key-type DER --proxy-key here -x https://proxy.example https://example.com"
+      "curl --proxy-key-type DER --proxy-key here -x \\\n    https://proxy.example https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3333,7 +3333,7 @@
     "description": "Passphrase for the private key for HTTPS proxy client certificate.\n\nEquivalent to --pass but used in HTTPS proxy context.\n\nIf --proxy-pass is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-key.",
     "choices": [],
     "examples": [
-      "curl --proxy-pass secret --proxy-key here -x https://proxy.example https://example.com"
+      "curl --proxy-pass secret --proxy-key here -x \\\n    https://proxy.example https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3354,7 +3354,7 @@
     "description": "(TLS) Use the specified public key file (or hashes) to verify the proxy. This can be a path to a file which contains a single public key in PEM or DER format, or any number of base64 encoded sha256 hashes preceded by 'sha256//' and separated by ';'.\n\nWhen negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. A public key is extracted from this certificate and if it does not exactly match the public key provided to this option, curl aborts the connection before sending or receiving any data.\n\nBefore curl 8.10.0 this option did not work due to a bug.\n\nIf --proxy-pinnedpubkey is provided several times, the last set value is used.\n\nExamples:\n\nSee also --pinnedpubkey and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-pinnedpubkey keyfile https://example.com\ncurl --proxy-pinnedpubkey 'sha256//ce118b51897f4452dc' https://example.com"
+      "curl --proxy-pinnedpubkey keyfile https://example.com\ncurl --proxy-pinnedpubkey 'sha256//ce118b51897f4452dc' \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3375,7 +3375,7 @@
     "description": "Do not work around a security flaw in the TLS1.0 protocol known as BEAST when communicating to an HTTPS proxy. If this option is not used, the TLS layer may use workarounds known to cause interoperability problems with some older server implementations.\n\nThis option only changes how curl does TLS 1.0 with an HTTPS proxy and has no effect on later TLS versions.\n\nWARNING: this option loosens the TLS security, and by using this flag you ask for exactly that.\n\nEquivalent to --ssl-allow-beast but used in HTTPS proxy context.\n\nProviding --proxy-ssl-allow-beast multiple times has no extra effect. Disable it again with --no-proxy-ssl-allow-beast.\n\nExample:\n\nSee also --ssl-allow-beast and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-ssl-allow-beast -x https://proxy.example https://example.com"
+      "curl --proxy-ssl-allow-beast -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3396,7 +3396,7 @@
     "description": "Same as --ssl-auto-client-cert but used in HTTPS proxy context.\n\nThis is only supported by Schannel.\n\nProviding --proxy-ssl-auto-client-cert multiple times has no extra effect. Disable it again with --no-proxy-ssl-auto-client-cert.\n\nExample:\n\nAdded in 7.77.0. See also --ssl-auto-client-cert and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-ssl-auto-client-cert -x https://proxy.example https://example.com"
+      "curl --proxy-ssl-auto-client-cert -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": "7.77.0.",
     "seeAlso": [
@@ -3417,7 +3417,7 @@
     "description": "(TLS) Same as --tls13-ciphers but used in HTTPS proxy context.\n\nSpecify which cipher suites to use in the connection to your HTTPS proxy when it negotiates TLS 1.3. The list of ciphers suites must specify valid ciphers. Read up on TLS 1.3 cipher suite details on this URL:\n\nhttps://curl.se/docs/ssl-ciphers.html\n\nThis option is used when curl is built to use OpenSSL 1.1.1 or later, Schannel, wolfSSL, or mbedTLS 3.6.0 or later.\n\nBefore curl 8.10.0 with mbedTLS or wolfSSL, TLS 1.3 cipher suites were set by using the --proxy-ciphers option.\n\nIf --proxy-tls13-ciphers is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy-ciphers, --tls13-ciphers and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-tls13-ciphers TLS_AES_128_GCM_SHA256 -x proxy https://example.com"
+      "curl --proxy-tls13-ciphers TLS_AES_128_GCM_SHA256 -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3439,7 +3439,7 @@
     "description": "Deprecated option. This has no functionality since 8.22.0.\n\nIf --proxy-tlsauthtype is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy, --proxy-tlsuser and --proxy-tlspassword.",
     "choices": [],
     "examples": [
-      "curl --proxy-tlsauthtype SRP -x https://proxy.example https://example.com"
+      "curl --proxy-tlsauthtype SRP -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3461,7 +3461,7 @@
     "description": "Deprecated option. This has no functionality since 8.22.0.\n\nIf --proxy-tlspassword is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-tlsuser.",
     "choices": [],
     "examples": [
-      "curl --proxy-tlspassword passwd -x https://proxy.example https://example.com"
+      "curl --proxy-tlspassword passwd -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3482,7 +3482,7 @@
     "description": "Deprecated option. This has no functionality since 8.22.0.\n\nIf --proxy-tlsuser is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --proxy-tlspassword.",
     "choices": [],
     "examples": [
-      "curl --proxy-tlsuser smith -x https://proxy.example https://example.com"
+      "curl --proxy-tlsuser smith -x https://proxy.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -4253,7 +4253,7 @@
     "description": "(SMTP) When sending data to multiple recipients, by default curl aborts SMTP conversation if at least one of the recipients causes RCPT TO command to return an error.\n\nThe default behavior can be changed by passing --mail-rcpt-allowfails command-line option which makes curl ignore errors and proceed with the remaining valid recipients.\n\nIf all recipients trigger RCPT TO failures and this flag is specified, curl still aborts the SMTP conversation and returns the error received from to the last RCPT TO command.\n\nProviding --mail-rcpt-allowfails multiple times has no extra effect. Disable it again with --no-mail-rcpt-allowfails.\n\nExample:\n\nAdded in 7.69.0. See also --mail-rcpt.",
     "choices": [],
     "examples": [
-      "curl --mail-rcpt-allowfails --mail-rcpt dest@example.com smtp://example.com"
+      "curl --mail-rcpt-allowfails --mail-rcpt dest@example.com \\\n    smtp://example.com"
     ],
     "addedIn": "7.69.0.",
     "seeAlso": [
@@ -4336,7 +4336,7 @@
     "description": "Make curl perform all transfers in parallel as compared to the regular serial manner. Parallel transfer means that curl runs up to N concurrent transfers simultaneously and if there are more than N transfers to handle, it starts new ones when earlier transfers finish.\n\nWith parallel transfers, the progress meter output is different from when doing serial transfers, as it then displays the transfer status for multiple transfers in a single line.\n\nThe maximum amount of concurrent transfers is set with --parallel-max and it defaults to 50.\n\nWhen one or more parallel transfers fail, curl continues performing the remaining transfers (unless --fail-early is used) and exits with the error code of the first failed transfer. This differs from serial transfers, where the exit code is determined by the last transfer unless --fail-early is used.\n\nThis option is global and does not need to be specified for each use of --next.\n\nProviding --parallel multiple times has no extra effect. Disable it again with --no-parallel.\n\nExample:\n\nAdded in 7.66.0. See also --next, --verbose, --parallel-max, --parallel-immediate and --fail-early.",
     "choices": [],
     "examples": [
-      "curl --parallel https://example.com -o file1 https://example.com -o file2"
+      "curl --parallel https://example.com -o file1 https://example.com \\\n    -o file2"
     ],
     "addedIn": "7.66.0.",
     "seeAlso": [
@@ -4360,7 +4360,7 @@
     "description": "When asked to do parallel transfers, using --parallel, this option controls the maximum amount of concurrent connections curl is allowed to do to the same protocol + hostname + port number target.\n\nThe limit is enforced by libcurl and queued \"internally\", which means that transfers that are waiting for an available connection still look like started transfers in the progress meter.\n\nThe default is 0 (unlimited). 65535 is the largest supported value.\n\nThis option is global and does not need to be specified for each use of --next.\n\nIf --parallel-max-host is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.16.0. See also --parallel and --parallel-max.",
     "choices": [],
     "examples": [
-      "curl --parallel-max-host 5 -Z https://example.com ftp://example.com/"
+      "curl --parallel-max-host 5 -Z https://example.com \\\n    ftp://example.com/"
     ],
     "addedIn": "8.16.0.",
     "seeAlso": [
@@ -4450,7 +4450,7 @@
     "description": "Change the default action for all given URLs to be dealt with as if --remote-name were used for each one. If you want to disable that for a specific URL after --remote-name-all has been used, you must use \"-o -\" or --no-remote-name.\n\nProviding --remote-name-all multiple times has no extra effect. Disable it again with --no-remote-name-all.\n\nExample:\n\nSee also --remote-name.",
     "choices": [],
     "examples": [
-      "curl --remote-name-all ftp://example.com/file1 ftp://example.com/file2"
+      "curl --remote-name-all ftp://example.com/file1 \\\n    ftp://example.com/file2"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -4779,7 +4779,7 @@
     "description": "(HTTP) Use AWS V4 signature authentication in the transfer.\n\nThe provider argument is a string that is used by the algorithm when creating outgoing authentication headers.\n\nThe region argument is a string that points to a geographic area of a resources collection (region-code) when the region name is omitted from the endpoint.\n\nThe service argument is a string that points to a function provided by a cloud (service-code) when the service name is omitted from the endpoint.\n\nIf --aws-sigv4 is provided several times, the last set value is used.\n\nExample:\n\nAdded in 7.75.0. See also --basic and --user.",
     "choices": [],
     "examples": [
-      "curl --aws-sigv4 \"aws:amz:us-east-2:es\" --user \"key:secret\" https://example.com"
+      "curl --aws-sigv4 \"aws:amz:us-east-2:es\" --user \"key:secret\" \\\n    https://example.com"
     ],
     "addedIn": "7.75.0.",
     "seeAlso": [
@@ -4897,7 +4897,7 @@
     "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nSign outgoing HTTP requests using HTTP Message Signatures.\n\nThis option specifies which signing algorithm to use. Supported values are ed25519 and hmac-sha256. If not specified, ed25519 is used. Any other value causes curl to exit with an error.\n\nHTTP Message Signatures are enabled when any of --httpsig-algo, --httpsig-key, --httpsig-keyid or --httpsig-headers is given. When enabled, --httpsig-key and --httpsig-keyid are required. Without any of these options no signing is performed.\n\nBy default, the signed components are \"method\", \"authority\", \"path\", and \"query\" (when a query string is present). Use --httpsig-headers to override the set of components included in the signature.\n\nIf --httpsig-algo is provided several times, the last set value is used.\n\nExamples:\n\nAdded in 8.22.0. See also --httpsig-key, --httpsig-keyid and --httpsig-headers.",
     "choices": [],
     "examples": [
-      "curl --httpsig-key @key.hex --httpsig-keyid \"my-key\" https://example.com\ncurl --httpsig-algo hmac-sha256 --httpsig-key @secret.hex --httpsig-keyid \"shared\" https://example.com"
+      "curl --httpsig-key @key.hex --httpsig-keyid \"my-key\" \\\n    https://example.com\ncurl --httpsig-algo hmac-sha256 --httpsig-key @secret.hex \\\n    --httpsig-keyid \"shared\" https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [
@@ -4925,7 +4925,7 @@
     ],
     "examples": [
       "curl --httpsig-algo ed25519 \\\n  --httpsig-key @k.hex \\\n  --httpsig-keyid mykey \\\n  -H \"User-Agent: MyApp/1.0\" \\\n  --httpsig-headers \\\n  \"method authority path user-agent:\" \\\n  $URL",
-      "curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid \"my-key\" --httpsig-headers \"method authority content-type:\" https://example.com"
+      "curl --httpsig-algo ed25519 --httpsig-key @key.hex \\\n    --httpsig-keyid \"my-key\" --httpsig-headers \"method \\\n    authority content-type:\" https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [
@@ -5122,7 +5122,7 @@
     "description": "Use the specified SOCKS proxy before connecting to an HTTP or HTTPS --proxy. In such a case curl first connects to the SOCKS proxy and then connects (through SOCKS) to the HTTP or HTTPS proxy. Hence pre proxy.\n\nThe pre proxy string should be specified with a \"protocol://\" prefix to specify alternative proxy protocols. Use \"socks4://\", \"socks4a://\", \"socks5://\" or \"socks5h://\" to request the specific SOCKS version to be used. No protocol specified makes curl default to SOCKS4.\n\nIf the port number is not specified in the proxy string, it is assumed to be 1080.\n\nUser and password that might be provided in the proxy string are URL decoded by curl. This allows you to pass in special characters such as @ by using %40 or pass in a colon with %3a.\n\nIf --preproxy is provided several times, the last set value is used.\n\nExample:\n\nSee also --proxy and --socks5.",
     "choices": [],
     "examples": [
-      "curl --preproxy socks5://proxy.example -x http://http.example https://example.com"
+      "curl --preproxy socks5://proxy.example -x http://http.example \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5143,7 +5143,7 @@
     "description": "Automatically pick a suitable authentication method when communicating with the given HTTP proxy. This might cause an extra request/response round-trip.\n\nExample:\n\nSee also --proxy, --proxy-basic and --proxy-digest.",
     "choices": [],
     "examples": [
-      "curl --proxy-anyauth --proxy-user user:passwd -x proxy https://example.com"
+      "curl --proxy-anyauth --proxy-user user:passwd -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5165,7 +5165,7 @@
     "description": "Use HTTP Basic authentication when communicating with the given proxy. Use --basic for enabling HTTP Basic with a remote host. Basic is the default authentication method curl uses with proxies.\n\nProviding --proxy-basic multiple times has no extra effect. Disable it again with --no-proxy-basic.\n\nExample:\n\nSee also --proxy, --proxy-anyauth and --proxy-digest.",
     "choices": [],
     "examples": [
-      "curl --proxy-basic --proxy-user user:passwd -x proxy https://example.com"
+      "curl --proxy-basic --proxy-user user:passwd -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5187,7 +5187,7 @@
     "description": "Use HTTP Digest authentication when communicating with the given proxy. Use --digest for enabling HTTP Digest with a remote host.\n\nProviding --proxy-digest multiple times has no extra effect. Disable it again with --no-proxy-digest.\n\nExample:\n\nSee also --proxy, --proxy-anyauth and --proxy-basic.",
     "choices": [],
     "examples": [
-      "curl --proxy-digest --proxy-user user:passwd -x proxy https://example.com"
+      "curl --proxy-digest --proxy-user user:passwd -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5254,7 +5254,7 @@
     "description": "Use HTTP Negotiate (SPNEGO) authentication when communicating with the given proxy. Use --negotiate for enabling HTTP Negotiate (SPNEGO) with a remote host.\n\nProviding --proxy-negotiate multiple times has no extra effect.\n\nExample:\n\nSee also --proxy-anyauth, --proxy-basic and --proxy-service-name.",
     "choices": [],
     "examples": [
-      "curl --proxy-negotiate --proxy-user user:passwd -x proxy https://example.com"
+      "curl --proxy-negotiate --proxy-user user:passwd -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5276,7 +5276,7 @@
     "description": "NTLM authentication support was removed in 8.24.0. This option is no longer supported and causes curl to fail with an unsupported-feature error.\n\nUse HTTP NTLM authentication when communicating with the given proxy. Use --ntlm for enabling NTLM with a remote host.\n\nProviding --proxy-ntlm multiple times has no extra effect. Disable it again with --no-proxy-ntlm.\n\nExample:\n\nSee also --proxy-negotiate, --proxy-anyauth and --proxy-user.",
     "choices": [],
     "examples": [
-      "curl --proxy-ntlm --proxy-user user:passwd -x http://proxy https://example.com"
+      "curl --proxy-ntlm --proxy-user user:passwd -x http://proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5298,7 +5298,7 @@
     "description": "Set the service name for SPNEGO when doing proxy authentication.\n\nIf --proxy-service-name is provided several times, the last set value is used.\n\nExample:\n\nSee also --service-name, --proxy and --proxy-negotiate.",
     "choices": [],
     "examples": [
-      "curl --proxy-service-name \"shrubbery\" -x proxy https://example.com"
+      "curl --proxy-service-name \"shrubbery\" -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5401,7 +5401,7 @@
     "description": "(GSS/kerberos) During GSS-API negotiation, a protection mode is negotiated. It should be protected, but the NEC reference implementation does not. The option --socks5-gssapi-nec allows the unprotected exchange of the protection mode negotiation.\n\nProviding --socks5-gssapi-nec multiple times has no extra effect. Disable it again with --no-socks5-gssapi-nec.\n\nExample:\n\nSee also --socks5.",
     "choices": [],
     "examples": [
-      "curl --socks5-gssapi-nec --socks5 hostname:4096 https://example.com"
+      "curl --socks5-gssapi-nec --socks5 hostname:4096 \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5502,7 +5502,7 @@
     "description": "(HTTP) Extra header to include in the request when sending HTTP to a proxy. You may specify any number of extra headers. This is the equivalent option to --header but is for proxy communication only like in CONNECT requests when you want a separate header sent to the proxy to what is sent to the actual remote host.\n\ncurl makes sure that each header you add/replace is sent with the proper end-of-line marker, you should thus not add that as a part of the header content: do not add newlines or carriage returns, they only mess things up for you.\n\nHeaders specified with this option are not included in requests that curl knows are not to be sent to a proxy.\n\nThis option can take an argument in @filename style, which then adds a header for each line in the input file. Using @- makes curl read the headers from stdin.\n\nThis option can be used multiple times to add/replace/remove multiple headers.\n\n--proxy-header can be used several times in a command line.\n\nExamples:\n\nSee also --proxy and --header.",
     "choices": [],
     "examples": [
-      "curl --proxy-header \"X-First-Name: Joe\" -x http://proxy https://example.com\ncurl --proxy-header \"User-Agent: surprise\" -x http://proxy https://example.com\ncurl --proxy-header \"Host:\" -x http://proxy https://example.com"
+      "curl --proxy-header \"X-First-Name: Joe\" -x http://proxy \\\n    https://example.com\ncurl --proxy-header \"User-Agent: surprise\" -x http://proxy \\\n    https://example.com\ncurl --proxy-header \"Host:\" -x http://proxy https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5662,7 +5662,7 @@
     "description": "Set the service name for a socks server. Default is rcmd/server-fqdn.\n\nIf --socks5-gssapi-service is provided several times, the last set value is used.\n\nExample:\n\nSee also --socks5.",
     "choices": [],
     "examples": [
-      "curl --socks5-gssapi-service sockd --socks5 hostname:4096 https://example.com"
+      "curl --socks5-gssapi-service sockd --socks5 hostname:4096 \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -5707,7 +5707,7 @@
     "description": "When --proxytunnel is used and a CONNECT request is made, do not output proxy CONNECT response headers. This option is meant to be used with --dump-header or --show-headers which are used to show protocol headers in the output. It has no effect on debug options such as --verbose or --trace, or any statistics.\n\nProviding --suppress-connect-headers multiple times has no extra effect. Disable it again with --no-suppress-connect-headers.\n\nExample:\n\nSee also --dump-header, --show-headers and --proxytunnel.",
     "choices": [],
     "examples": [
-      "curl --suppress-connect-headers --show-headers -x proxy https://example.com"
+      "curl --suppress-connect-headers --show-headers -x proxy \\\n    https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -6283,7 +6283,7 @@
     "description": "(HTTP IMAP SMTP) Pass on names of multipart form fields and files using backslash-escaping instead of percent-encoding.\n\nIf --form-escape is provided several times, the last set value is used.\n\nExample:\n\nAdded in 7.81.0. See also --form.",
     "choices": [],
     "examples": [
-      "curl --form-escape -F 'field\\name=curl' -F 'file=@load\"this' https://example.com"
+      "curl --form-escape -F 'field\\name=curl' -F 'file=@load\"this' \\\n    https://example.com"
     ],
     "addedIn": "7.81.0.",
     "seeAlso": [
@@ -6397,7 +6397,7 @@
     "description": "(SFTP SCP) Pass a string containing 32 hexadecimal digits. The string should be the 128 bit MD5 checksum of the remote host's public key, curl refuses the connection with the host unless the checksums match.\n\nIf --hostpubmd5 is provided several times, the last set value is used.\n\nExample:\n\nSee also --hostpubsha256.",
     "choices": [],
     "examples": [
-      "curl --hostpubmd5 e5c1c49020640a5ab0f2034854c321a8 sftp://example.com/"
+      "curl --hostpubmd5 e5c1c49020640a5ab0f2034854c321a8 \\\n    sftp://example.com/"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -6417,7 +6417,7 @@
     "description": "(SFTP SCP) Pass a string containing a Base64-encoded SHA256 hash of the remote host's public key. curl refuses the connection with the host unless the hashes match.\n\nIf --hostpubsha256 is provided several times, the last set value is used.\n\nExample:\n\nAdded in 7.80.0. See also --hostpubmd5.",
     "choices": [],
     "examples": [
-      "curl --hostpubsha256 NDVkMTQxMGQ1ODdmMjQ3MjczYjAyOTY5MmRkMjVmNDQ= sftp://example.com/"
+      "curl --hostpubsha256 NDVkMTQxMGQ1ODdmMjQ3MjczYjAyOTY5MmRkMjVmNDQ=\\\n     sftp://example.com/"
     ],
     "addedIn": "7.80.0.",
     "seeAlso": [
@@ -6583,7 +6583,7 @@
     "description": "(IMAP) Specify additional behavior to apply to uploaded files. Flags are specified as either a single flag value or a comma-separated list of flag values. These values are case-sensitive and may be negated by prepending them with a '-' character. Currently the following flag values are accepted: answered, deleted, draft, flagged, and seen. The currently accepted flag values are used to set flags on IMAP uploads.\n\nIf --upload-flags is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.13.0. See also --upload-file.",
     "choices": [],
     "examples": [
-      "curl --upload-flags flagged,-seen --upload-file local/dir/file https://example.com"
+      "curl --upload-flags flagged,-seen --upload-file local/dir/file \\\n    https://example.com"
     ],
     "addedIn": "8.13.0.",
     "seeAlso": [
@@ -6779,7 +6779,7 @@
     ],
     "examples": [
       "openssl genpkey -algorithm ED25519 -out k.pem\nopenssl pkey -in k.pem -text -noout | \\\n  grep -A3 ^priv: | \\\n  tr -cd '[:xdigit:]' > k.hex",
-      "curl --httpsig-algo ed25519 --httpsig-key @key.hex --httpsig-keyid \"my-key\" https://example.com\ncurl --httpsig-key 123a56fb72197633bc --httpsig-keyid \"my-key\" https://example.com"
+      "curl --httpsig-algo ed25519 --httpsig-key @key.hex \\\n    --httpsig-keyid \"my-key\" https://example.com\ncurl --httpsig-key 123a56fb72197633bc --httpsig-keyid \"my-key\" \\\n    https://example.com"
     ],
     "addedIn": "8.22.0.",
     "seeAlso": [
@@ -6820,7 +6820,7 @@
     "description": "When doing parallel transfers, this option instructs curl to prefer opening up more connections in parallel at once rather than waiting to see if new transfers can be added as multiplexed streams on another connection.\n\nBy default, without this option set, curl prefers to wait a little and multiplex new transfers over existing connections. It keeps the number of connections low at the expense of risking a slightly slower transfer startup.\n\nThis option is global and does not need to be specified for each use of --next.\n\nProviding --parallel-immediate multiple times has no extra effect. Disable it again with --no-parallel-immediate.\n\nExample:\n\nAdded in 7.68.0. See also --parallel and --parallel-max.",
     "choices": [],
     "examples": [
-      "curl --parallel-immediate -Z https://example.com -o file1 https://example.com -o file2"
+      "curl --parallel-immediate -Z https://example.com -o file1 \\\n    https://example.com -o file2"
     ],
     "addedIn": "7.68.0.",
     "seeAlso": [
