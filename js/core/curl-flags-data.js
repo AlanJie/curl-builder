@@ -3093,7 +3093,7 @@
     "description": "(TLS) Use the specified public key file (or hashes) to verify the peer. This can be a path to a file which contains a single public key in PEM or DER format, or any number of base64 encoded sha256 hashes preceded by 'sha256//' and separated by ';'.\n\nWhen negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. A public key is extracted from this certificate and if it does not exactly match the public key provided to this option, curl aborts the connection before sending or receiving any data.\n\nThis option is independent of option --insecure. If you use both options together then the peer is still verified by public key.\n\nPEM/DER support:\n\nOpenSSL and GnuTLS, wolfSSL, mbedTLS, Schannel\n\nsha256 support:\n\nOpenSSL, GnuTLS and wolfSSL, mbedTLS, Schannel\n\nOther SSL backends not supported.\n\nIf --pinnedpubkey is provided several times, the last set value is used.\n\nExamples:\n\nSee also --hostpubsha256.",
     "choices": [],
     "examples": [
-      "curl --pinnedpubkey keyfile https://example.com\ncurl --pinnedpubkey 'sha256//ce118b51897f4452dc' \\\n    https://example.com"
+      "curl --pinnedpubkey keyfile https://example.com\ncurl --pinnedpubkey sha256//YhKJKSzoTt2b5FP18fvpHo7fJYqQCjAa3HWY3\\\n    tvRMwE= https://example.com"
     ],
     "addedIn": null,
     "seeAlso": [
@@ -3354,7 +3354,7 @@
     "description": "(TLS) Use the specified public key file (or hashes) to verify the proxy. This can be a path to a file which contains a single public key in PEM or DER format, or any number of base64 encoded sha256 hashes preceded by 'sha256//' and separated by ';'.\n\nWhen negotiating a TLS or SSL connection, the server sends a certificate indicating its identity. A public key is extracted from this certificate and if it does not exactly match the public key provided to this option, curl aborts the connection before sending or receiving any data.\n\nBefore curl 8.10.0 this option did not work due to a bug.\n\nIf --proxy-pinnedpubkey is provided several times, the last set value is used.\n\nExamples:\n\nSee also --pinnedpubkey and --proxy.",
     "choices": [],
     "examples": [
-      "curl --proxy-pinnedpubkey keyfile https://example.com\ncurl --proxy-pinnedpubkey 'sha256//ce118b51897f4452dc' \\\n    https://example.com"
+      "curl --proxy-pinnedpubkey keyfile https://example.com\ncurl --proxy https://proxy.example --proxy-pinnedpubkey \\\n    sha256//YhKJKSzoTt2b5FP18fvpHo7fJYqQCjAa3HWY3tvRMwE="
     ],
     "addedIn": null,
     "seeAlso": [

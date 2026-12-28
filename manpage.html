@@ -2213,8 +2213,8 @@ curl --path-as-is https://example.com/../../etc/passwd
 <p class="level1">If <a class="emphasis" href="#--pinnedpubkey">--pinnedpubkey</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --pinnedpubkey keyfile https://example.com
-curl --pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; &bsol;
-&nbsp;   https://example.com
+curl --pinnedpubkey sha256//YhKJKSzoTt2b5FP18fvpHo7fJYqQCjAa3HWY3&bsol;
+&nbsp;   tvRMwE= https://example.com
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--hostpubsha256">--hostpubsha256</a>. </p>
 <p class="level0"><a name="--post301"></a><span class="nroffip">--post301</span> </p>
@@ -2502,8 +2502,8 @@ curl --proxy-pass secret --proxy-key here -x &bsol;
 <p class="level1">If <a class="emphasis" href="#--proxy-pinnedpubkey">--proxy-pinnedpubkey</a> is provided several times, the last set value is used. </p>
 <p class="level1">Examples: </p><pre class="level1">
 curl --proxy-pinnedpubkey keyfile https://example.com
-curl --proxy-pinnedpubkey &#39;sha256//ce118b51897f4452dc&#39; &bsol;
-&nbsp;   https://example.com
+curl --proxy https://proxy.example --proxy-pinnedpubkey &bsol;
+&nbsp;   sha256//YhKJKSzoTt2b5FP18fvpHo7fJYqQCjAa3HWY3tvRMwE=
 </pre>
 <p class="level1">See also <a class="emphasis" href="#--pinnedpubkey">--pinnedpubkey</a> and <a class="emphasis" href="#--proxy">--proxy</a>. </p>
 <p class="level0"><a name="--proxy-service-name"></a><span class="nroffip">--proxy-service-name &lt;name&gt;</span> </p>
