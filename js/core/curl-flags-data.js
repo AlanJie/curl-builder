@@ -5746,7 +5746,7 @@
     "category": "proxy",
     "popularity": 15,
     "summary": "Make curl display information on stdout after a completed transfer. The format is a string that may contain plain text mixed with any number of variables. The format can be specified as a literal \"string\", or you can have curl read the format from a file with \"@filename\" and to tell curl to read the format from stdin you write \"@-\".",
-    "description": "Make curl display information on stdout after a completed transfer. The format is a string that may contain plain text mixed with any number of variables. The format can be specified as a literal \"string\", or you can have curl read the format from a file with \"@filename\" and to tell curl to read the format from stdin you write \"@-\".\n\nThe variables present in the output format are substituted by the value or text that curl thinks fit, as described below. All variables are specified as %{variable_name} and to output a normal % you write them as %%. You can output a newline by using \\n, a carriage return with \\r and a tab space with \\t.\n\nThe output is by default written to standard output, but can be changed with %{stderr} and %output{}.\n\nOutput HTTP header values from the transfer's most recent server response by using %header{name} where name is the case insensitive name of the header (without the trailing colon). The header contents are exactly as delivered over the network but with leading and trailing whitespace and newlines stripped off (added in 7.84.0).\n\nSelect a specific target destination file to write the output to, by using %output{name} (added in curl 8.3.0) where name is the full filename. The output following that instruction is then written to that file. More than one %output{} instruction can be specified in the same write-out argument. If the filename cannot be created, curl leaves the output destination to the one used prior to the %output{} instruction. Use %output{>>name} to append data to an existing file.\n\nThis output is done independently of if the file transfer was successful or not.\n\nIf the specified action or output specified with this option fails in any way, it does not make curl return a (different) error.\n\nNOTE: On Windows, the %-symbol is a special symbol used to expand environment variables. In batch files, all occurrences of % must be doubled when using this option to properly escape. If this option is used at the command prompt then the % cannot be escaped and unintended expansion is possible.\n\nThe variables available are:\n\nhttp_code\n\nThe numerical response code that was found in the last retrieved HTTP(S) or FTP(s) transfer.\n\nhttp_connect\n\nThe numerical code that was found in the last response (from a proxy) to a curl CONNECT request.\n\nhttp_version\n\nThe http version that was effectively used.\n\nTIME OUTPUT FORMAT\n\nTo show time with \"%time{}\" the characters within \"{}\" create a special format string that may contain special character sequences called conversion specifications. Each conversion specification starts with \"%\" and is followed by a character that instructs curl to output a particular time detail. All other characters used are displayed as-is.\n\nThe following conversion specification are available:\n\nIf --write-out is provided several times, the last set value is used.\n\nExample:\n\nSee also --verbose and --head.",
+    "description": "Make curl display information on stdout after a completed transfer. The format is a string that may contain plain text mixed with any number of variables. The format can be specified as a literal \"string\", or you can have curl read the format from a file with \"@filename\" and to tell curl to read the format from stdin you write \"@-\".\n\nThe variables present in the output format are substituted by the value or text that curl thinks fit, as described below. All variables are specified as %{variable_name} and to output a normal % you write them as %%. You can output a newline by using \\n, a carriage return with \\r and a tab space with \\t.\n\nThe output is by default written to standard output, but can be changed with %{stderr} and %output{}.\n\nOutput HTTP header values from the transfer's most recent server response by using %header{name} where name is the case insensitive name of the header (without the trailing colon). The header contents are exactly as delivered over the network but with leading and trailing whitespace and newlines stripped off (added in 7.84.0).\n\nSelect a specific target destination file to write the output to, by using %output{name} (added in curl 8.3.0) where name is the full filename. The output following that instruction is then written to that file. More than one %output{} instruction can be specified in the same write-out argument. If the filename cannot be created, curl leaves the output destination to the one used prior to the %output{} instruction. Use %output{>>name} to append data to an existing file.\n\nThis output is done independently of if the file transfer was successful or not.\n\nIf the specified action or output specified with this option fails in any way, it does not make curl return a (different) error.\n\nNOTE: On Windows, the %-symbol is a special symbol used to expand environment variables. In batch files, all occurrences of % must be doubled when using this option to properly escape. If this option is used at the command prompt then the % cannot be escaped and unintended expansion is possible.\n\nThe variables available are:\n\nhttp_code\n\nThe numerical response code that was found in the last retrieved HTTP(S) or FTP(s) transfer.\n\nhttp_connect\n\nThe numerical code that was found in the last response (from a proxy) to a curl CONNECT request.\n\nhttp_version\n\nThe http version that was effectively used.\n\nTIME OUTPUT FORMAT\n\nTo show time with \"%time{}\" the characters within \"{}\" create a special format string that may contain special character sequences called conversion specifications. Each conversion specification starts with \"%\" and is followed by a character that instructs curl to output a particular time detail. All other characters used are displayed as-is.\n\nThe following conversion specifications are available:\n\nIf --write-out is provided several times, the last set value is used.\n\nExample:\n\nSee also --verbose and --head.",
     "choices": [
       {
         "value": "certs",
@@ -5754,7 +5754,7 @@
       },
       {
         "value": "conn_id",
-        "desc": "The connection identifier last used by the transfer. The connection id is unique number among all connections using the same connection cache. (Added in 8.2.0)"
+        "desc": "The connection identifier last used by the transfer. The connection id is a unique number among all connections using the same connection cache. (Added in 8.2.0)"
       },
       {
         "value": "content_type",
@@ -5782,7 +5782,7 @@
       },
       {
         "value": "header_json",
-        "desc": "A JSON object with all HTTP response headers from the recent transfer. Values are provided as arrays, since in the case of multiple headers there can be multiple values. (Added in 7.83.0) The header names provided in lowercase, listed in order of appearance over the wire. Except for duplicated headers. They are grouped on the first occurrence of that header, each value is presented in the JSON array."
+        "desc": "A JSON object with all HTTP response headers from the recent transfer. Values are provided as arrays, since in the case of multiple headers there can be multiple values. (Added in 7.83.0) The header names are provided in lowercase, listed in order of appearance over the wire. Except for duplicated headers. They are grouped on the first occurrence of that header, each value is presented in the JSON array."
       },
       {
         "value": "json",
@@ -6070,7 +6070,7 @@
       },
       {
         "value": "%D",
-        "desc": "Equivalent to \"%m/%d/%y\". In international contexts, this format is ambiguous and should be avoided.)"
+        "desc": "Equivalent to \"%m/%d/%y\". In international contexts, this format is ambiguous and should be avoided."
       },
       {
         "value": "%e",
@@ -6078,7 +6078,7 @@
       },
       {
         "value": "%f",
-        "desc": "The number of microseconds elapsed of the current second. (This a curl special code and not a standard one.)"
+        "desc": "The number of microseconds elapsed of the current second. (This is a curl special code and not a standard one.)"
       },
       {
         "value": "%F",
@@ -6162,7 +6162,7 @@
       },
       {
         "value": "%V",
-        "desc": "The ISO 8601 week number (see NOTES) of the current year as a decimal number, range 01 to 53, where week 1 is the first week that has at least 4 days in the new year. See also \"%U\" and \"%W\"."
+        "desc": "The ISO 8601 week number of the current year as a decimal number, range 01 to 53, where week 1 is the first week that has at least 4 days in the new year. See also \"%U\" and \"%W\"."
       },
       {
         "value": "%w",
@@ -6194,7 +6194,7 @@
       },
       {
         "value": "%Z",
-        "desc": "The timezone name. For some reason \"GMT\"."
+        "desc": "The timezone name. This outputs \"UTC\"."
       },
       {
         "value": "%%",

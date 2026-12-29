@@ -3607,7 +3607,7 @@ curl --vlan-priority 4 https://example.com
 <p class="level1"><a name="certs"></a><span class="nroffip">certs</span> </p>
 <p class="level2">Output the certificate chain with details. Supported only by the OpenSSL, GnuTLS, Schannel and Rustls backends. (Added in 7.88.0) </p>
 <p class="level1"><a name="connid"></a><span class="nroffip">conn_id</span> </p>
-<p class="level2">The connection identifier last used by the transfer. The connection id is unique number among all connections using the same connection cache. (Added in 8.2.0) </p>
+<p class="level2">The connection identifier last used by the transfer. The connection id is a unique number among all connections using the same connection cache. (Added in 8.2.0) </p>
 <p class="level1"><a name="contenttype"></a><span class="nroffip">content_type</span> </p>
 <p class="level2">The Content-Type of the requested document, if there was any. </p>
 <p class="level1"><a name="errormsg"></a><span class="nroffip">errormsg</span> </p>
@@ -3623,7 +3623,7 @@ curl --vlan-priority 4 https://example.com
 <p class="level2">Starting with 8.17.0, output the contents of <span Class="emphasis">all</span> header fields using a specific name - even for a whole redirect &quot;chain&quot; by appending &quot;:all:[separator]&quot; to the header name. The &quot;[separator]&quot; string (if not blank) is output between the headers if there are more than one. When more than one header is shown, they are output in the chronological order of appearance over the wire. To include a close brace (&quot;}&quot;) in the separator, escape it with a backslash: &quot;&bsol;}&quot;. </p>
 <p class="level1"><a name="headerjson"></a><span class="nroffip">header_json</span> </p>
 <p class="level2">A JSON object with all HTTP response headers from the recent transfer. Values are provided as arrays, since in the case of multiple headers there can be multiple values. (Added in 7.83.0) </p>
-<p class="level2">The header names provided in lowercase, listed in order of appearance over the wire. Except for duplicated headers. They are grouped on the first occurrence of that header, each value is presented in the JSON array. </p>
+<p class="level2">The header names are provided in lowercase, listed in order of appearance over the wire. Except for duplicated headers. They are grouped on the first occurrence of that header, each value is presented in the JSON array. </p>
 <p class="level1"><a name="httpcode"></a><span class="nroffip">http_code</span> </p>
 <p class="level2">The numerical response code that was found in the last retrieved HTTP(S) or FTP(s) transfer. </p>
 <p class="level1"><a name="httpconnect"></a><span class="nroffip">http_connect</span> </p>
@@ -3761,7 +3761,7 @@ curl --vlan-priority 4 https://example.com
 <p class="level0"><span class="nroffip"></span> </p>
 <p class="level1">TIME OUTPUT FORMAT </p>
 <p class="level1">To show time with &quot;%time{}&quot; the characters within &quot;{}&quot; create a special format string that may contain special character sequences called conversion specifications. Each conversion specification starts with &quot;%&quot; and is followed by a character that instructs curl to output a particular time detail. All other characters used are displayed as-is. </p>
-<p class="level1">The following conversion specification are available: </p>
+<p class="level1">The following conversion specifications are available: </p>
 <p class="level1"><a name="a"></a><span class="nroffip">%a</span> </p>
 <p class="level2">The abbreviated name of the day of the week according to the current locale. </p>
 <p class="level1"><a name="A"></a><span class="nroffip">%A</span> </p>
@@ -3777,11 +3777,11 @@ curl --vlan-priority 4 https://example.com
 <p class="level1"><a name="d"></a><span class="nroffip">%d</span> </p>
 <p class="level2">The day of the month as a decimal number (range 01 to 31). </p>
 <p class="level1"><a name="D"></a><span class="nroffip">%D</span> </p>
-<p class="level2">Equivalent to &quot;%m/%d/%y&quot;. In international contexts, this format is ambiguous and should be avoided.) </p>
+<p class="level2">Equivalent to &quot;%m/%d/%y&quot;. In international contexts, this format is ambiguous and should be avoided. </p>
 <p class="level1"><a name="e"></a><span class="nroffip">%e</span> </p>
 <p class="level2">Like &quot;%d&quot;, the day of the month as a decimal number, but a leading zero is replaced by a space. </p>
 <p class="level1"><a name="f"></a><span class="nroffip">%f</span> </p>
-<p class="level2">The number of microseconds elapsed of the current second. (This a curl special code and not a standard one.) </p>
+<p class="level2">The number of microseconds elapsed of the current second. (This is a curl special code and not a standard one.) </p>
 <p class="level1"><a name="F"></a><span class="nroffip">%F</span> </p>
 <p class="level2">Equivalent to &quot;%Y-%m-%d&quot; (the ISO 8601 date format). </p>
 <p class="level1"><a name="G"></a><span class="nroffip">%G</span> </p>
@@ -3823,7 +3823,7 @@ curl --vlan-priority 4 https://example.com
 <p class="level1"><a name="U"></a><span class="nroffip">%U</span> </p>
 <p class="level2">The week number of the current year as a decimal number, range 00 to 53, starting with the first Sunday as the first day of week 01. See also &quot;%V&quot; and &quot;%W&quot;. </p>
 <p class="level1"><a name="V"></a><span class="nroffip">%V</span> </p>
-<p class="level2">The ISO 8601 week number (see NOTES) of the current year as a decimal number, range 01 to 53, where week 1 is the first week that has at least 4 days in the new year. See also &quot;%U&quot; and &quot;%W&quot;. </p>
+<p class="level2">The ISO 8601 week number of the current year as a decimal number, range 01 to 53, where week 1 is the first week that has at least 4 days in the new year. See also &quot;%U&quot; and &quot;%W&quot;. </p>
 <p class="level1"><a name="w"></a><span class="nroffip">%w</span> </p>
 <p class="level2">The day of the week as a decimal, range 0 to 6, Sunday being 0. See also &quot;%u&quot;. </p>
 <p class="level1"><a name="W"></a><span class="nroffip">%W</span> </p>
@@ -3839,7 +3839,7 @@ curl --vlan-priority 4 https://example.com
 <p class="level1"><a name="z"></a><span class="nroffip">%z</span> </p>
 <p class="level2">The &quot;+hhmm&quot; or &quot;-hhmm&quot; numeric timezone (that is, the hour and minute offset from UTC). As time is always UTC, this outputs &quot;+0000&quot;. </p>
 <p class="level1"><a name="Z"></a><span class="nroffip">%Z</span> </p>
-<p class="level2">The timezone name. For some reason &quot;GMT&quot;. </p>
+<p class="level2">The timezone name. This outputs &quot;UTC&quot;. </p>
 <p class="level1"><a name=""></a><span class="nroffip">%%</span> </p>
 <p class="level2">A literal &quot;%&quot; character. </p>
 <p class="level0"><span class="nroffip"></span> </p>
