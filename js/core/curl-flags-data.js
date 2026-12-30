@@ -4916,7 +4916,7 @@
     "category": "auth",
     "popularity": 15,
     "summary": "(HTTP) **WARNING**: this option is experimental. Do not use in production.",
-    "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nSpace-separated list of components to include in the HTTP Message Signature. Derived components are given as bare names: \"method\", \"authority\", \"path\", and \"query\". HTTP header fields are given with a trailing colon, for example \"content-type:\" and \"content-digest:\".\n\nIf not specified, the default set is \"method authority path\" (plus \"query\" when a query string is present in the URL).\n\nIf --httpsig-headers is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.22.0. See also --httpsig-algo, --httpsig-key and --httpsig-keyid.",
+    "description": "(HTTP) **WARNING**: this option is experimental. Do not use in production.\n\nSpace-separated list of components to include in the HTTP Message Signature. Derived components are given as bare names: \"method\", \"authority\", \"path\", and \"query\". HTTP header fields are given with a trailing colon, for example \"content-type:\" and \"content-digest:\".\n\n\"authority\" is the hostname and port from the URL, in lowercase and without the default port. A custom \"Host:\" header is not used. \"path\" and \"query\" are from --request-target when it is used.\n\nIf not specified, the default set is \"method authority path\" (plus \"query\" when a query string is present).\n\nIf --httpsig-headers is provided several times, the last set value is used.\n\nExample:\n\nAdded in 8.22.0. See also --httpsig-algo, --httpsig-key and --httpsig-keyid.",
     "choices": [
       {
         "value": "Signing request headers",
