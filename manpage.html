@@ -1480,7 +1480,7 @@ curl --hostpubsha256 NDVkMTQxMGQ1ODdmMjQ3MjczYjAyOTY5MmRkMjVmNDQ=&bsol;
 <p class="level1">Added in 7.80.0. See also <a class="emphasis" href="#--hostpubmd5">--hostpubmd5</a>. </p>
 <p class="level0"><a name="--hsts"></a><span class="nroffip">--hsts &lt;filename&gt;</span> </p>
 <p class="level1">(HTTPS) Enable HSTS for the transfer. If the filename points to an existing HSTS cache file, that is used. After a completed transfer, the cache is saved to the filename again if it has been modified. If you run multiple curl invokes at the same time using the same HSTS cache file, they might interfere with each other in possibly undesired ways. </p>
-<p class="level1">If curl is told to use &quot;<a href="http://&quot;">http://&quot;</a> for a transfer involving a hostname that exists in the HSTS cache, it upgrades the transfer to use HTTPS. Each HSTS cache entry has an individual lifetime after which the upgrade is no longer performed. </p>
+<p class="level1">If curl is told to use &quot;<a href="http://&quot;">http://&quot;</a> for a transfer involving a hostname that exists in the HSTS cache, it upgrades the transfer to use HTTPS. Each HSTS cache entry has an individual lifetime after which the upgrade is no longer performed. If the URL uses port number 80, the upgrade changes it to 443. Other port numbers are kept. </p>
 <p class="level1">This also applies to &quot;ipfs://&quot; and &quot;ipns://&quot; transfers when the IPFS gateway is an &quot;<a href="http://&quot;">http://&quot;</a> URL. </p>
 <p class="level1">Specify a &quot;&quot; filename (zero length) to avoid loading/saving and make curl handle HSTS in memory. </p>
 <p class="level1">You may want to restrict your umask to prevent other users on the same system to access the created file. </p>
@@ -2271,7 +2271,7 @@ curl -&#35; -O https://example.com
 <p class="level1">For example: <a class="emphasis" href="#--proto">--proto</a> -ftps uses the default protocols, but disables ftps </p>
 <p class="level1"><a class="emphasis" href="#--proto">--proto</a> -all,https,+http only enables http and https </p>
 <p class="level1"><a class="emphasis" href="#--proto">--proto</a> =http,https also only enables http and https </p>
-<p class="level1">Unknown and disabled protocols produce a warning. This allows scripts to safely rely on being able to disable potentially dangerous protocols, without relying upon support for that protocol being built into curl to avoid an error. </p>
+<p class="level1">Protocols that are not built into curl, or that curl no longer supports, produce a warning. This allows scripts to safely rely on being able to disable potentially dangerous protocols, without relying upon support for that protocol being built into curl to avoid an error. Unknown protocol names are an error. </p>
 <p class="level1">If <a class="emphasis" href="#--proto">--proto</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
 curl --proto =http,https,sftp https://example.com
@@ -2722,7 +2722,7 @@ curl --referer &quot;;auto&quot; -L https://example.com
 <p class="level1">If the server specifies a filename and a file with that name already exists in the destination directory, it is not overwritten and an error occurs - unless you allow it by using the <span Class="emphasis">--clobber</span> option. If the server does not specify a filename then this option has no effect. </p>
 <p class="level1">There is no attempt to decode %-sequences (yet) in the provided filename, so this option may provide you with rather unexpected filenames. </p>
 <p class="level1">This feature uses the name from the &quot;filename&quot; field, it does not yet support the &quot;filename*&quot; field (filenames with explicit character sets). </p>
-<p class="level1">Starting in 8.19.0, curl falls back and uses the filename extracted from the last redirect header if no &quot;Content-Disposition:&quot; header provides a filename. </p>
+<p class="level1">Starting in 8.19.0, when curl follows redirects, it falls back and uses the filename extracted from the last redirect header if no &quot;Content-Disposition:&quot; header provides a filename. </p>
 <p class="level1"><span Class="bold">WARNING</span>: Exercise judicious use of this option, especially on Windows. A rogue server could send you the name of a DLL or other file that could be loaded automatically by Windows or some third party software. </p>
 <p class="level1">Providing <a class="emphasis" href="#--remote-header-name">--remote-header-name</a> multiple times has no extra effect. Disable it again with --no-remote-header-name. </p>
 <p class="level1">Example: </p><pre class="level1">
