@@ -520,7 +520,7 @@ ftp://ftp.example.com/file[&lt;range&gt;1-100].txt
 <p class="level0">You can access and expand environment variables by importing them with &quot;<a class="emphasis" href="#--variable">--variable</a> %name&quot;. This imports the variable called &quot;name&quot; but exits with an error if that environment variable is not already set. To provide a default value in case it is not already set, use &quot;<a class="emphasis" href="#--variable">--variable</a> %name=content&quot; or &quot;<a class="emphasis" href="#--variable">--variable</a> %name@content&quot;. </p>
 <p class="level0">Example: get the USER environment variable and expand into the URL, fail if USER is not set: </p><pre class="level0">
 --variable &apos;%USER&apos;
---expand-url = &quot;https://example.com/api/{{USER}}/method&quot;
+--expand-url &quot;https://example.com/api/{{USER}}/method&quot;
 </pre>
 <p class="level0">When expanding variables, curl supports a set of functions that can make the variable contents more convenient to use. It can trim leading and trailing white space with &quot;trim&quot;, output the contents as a JSON quoted string with &quot;json&quot;, URL encode the string with &quot;url&quot;, base64 encode it with &quot;b64&quot; and base64 decode it with &quot;64dec&quot;. To apply functions to a variable expansion, add them colon separated to the right side of the variable. Variable content holding null bytes that are not encoded when expanded causes an error. </p>
 <p class="level0">Example: get the contents of a file called $HOME/.secret into a variable called &quot;fix&quot;. Make sure that the content is trimmed and percent-encoded when sent as POST data: </p><pre class="level0">
@@ -1773,7 +1773,9 @@ curl --knownhosts filename --key here https://example.com
 <p class="level1">See also <a class="emphasis" href="#--delegation">--delegation</a> and <a class="emphasis" href="#--ssl">--ssl</a>. </p>
 <p class="level0"><a name="--libcurl"></a><span class="nroffip">--libcurl &lt;file&gt;</span> </p>
 <p class="level1">Append this option to any ordinary curl command line, and you get libcurl-using C source code written to the file that does the equivalent of what your command-line operation does. </p>
+<p class="level1">When combined with <a class="emphasis" href="#--parallel">--parallel</a>, the generated code performs transfers sequentially. </p>
 <p class="level1">The source code output should be considered example code and is not production ready. You must double-check that the code actually does what you want it do. </p>
+<p class="level1">To keep the generated example readable, curl abbreviates POST bodies longer than 2000 bytes. The generated &quot;CURLOPT_POSTFIELDSIZE_LARGE&quot; setting can still contain the original body size. Before running the example, supply the intended POST body and set its size to match. </p>
 <p class="level1">This option is global and does not need to be specified for each use of <a class="emphasis" href="#--next">--next</a>. </p>
 <p class="level1">If <a class="emphasis" href="#--libcurl">--libcurl</a> is provided several times, the last set value is used. </p>
 <p class="level1">Example: </p><pre class="level1">
@@ -3356,6 +3358,7 @@ curl --unix-socket socket-path https://example.com
 <p class="level1">When putting the local filename at the end of the URL, curl ignores what is on the left side of any slash (&quot;/&quot;) or backslash (&quot;&bsol;&bsol;&quot;) used in the filename and only appends what is on the right side of the rightmost such character. </p>
 <p class="level1">Use the filename &quot;-&quot; (a single dash) to use stdin instead of a given file. Alternately, the filename &quot;.&quot; (a single period) may be specified instead of &quot;-&quot; to use stdin in non-blocking mode to allow reading server output while stdin is being uploaded. </p>
 <p class="level1">If this option is used with an HTTP(S) URL, the PUT method is used. </p>
+<p class="level1">If curl cannot open a file to upload, it continues with the remaining transfers unless <a class="emphasis" href="#--fail-early">--fail-early</a> is used. In serial mode, the exit code then reports this failure, even if later transfers succeed. </p>
 <p class="level1">You can specify one <a class="emphasis" href="#--upload-file">--upload-file</a> for each URL on the command line. Each <a class="emphasis" href="#--upload-file">--upload-file</a> + URL pair specifies what to upload and to where. curl also supports globbing of the <a class="emphasis" href="#--upload-file">--upload-file</a> argument, meaning that you can upload multiple files to a single URL by using the same URL globbing style supported in the URL. Example: </p><pre class="level1">
 curl --upload-file &apos;file{1,2,3}&apos; ftp://ftp.example/
 </pre>
@@ -4107,8 +4110,7 @@ https://somewhere.example.com
 <p class="level0">If you experience any problems with curl, submit an issue in the project&apos;s bug tracker on GitHub: <a href="https://github.com/curl/curl/issues">https://github.com/curl/curl/issues</a> </p><a name="AUTHORS"></a><h2 class="nroffsh">Authors</h2>
 <p class="level0">Daniel Stenberg is the main author, but the whole list of contributors is found in the separate THANKS file. </p><a name="WWW"></a><h2 class="nroffsh">Www</h2>
 <p class="level0"><a href="https://curl.se/">https://curl.se/</a> </p><a name="SEE"></a><h2 class="nroffsh">See also</h2>
-<p class="level0"><span Class="bold">ftp(1)</span>, <span Class="bold">wget(1)</span> </p><p class="roffit">
- This HTML page was made with <a href="https://daniel.haxx.se/projects/roffit/">roffit</a>.
+<p class="level0"><span Class="bold">ftp(1)</span>, <span Class="bold">wget(1)</span> </p>
 </div>
 </div>
 </body>
